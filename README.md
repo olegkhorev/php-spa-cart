@@ -4,7 +4,7 @@ I’m Oleg.
 
 I developed the first SPA-Cart core version in 2005. In 2012 it became as a enough big system with many options. Next in 2014 it was a basic e-commerce CMS. In 2016 it became as Single Page Application e-commerce CMS. In 2018 it became named as SPA-Cart.
 
-Right now, my focus is 100% on deep thinking and slowly growing with community. If you love real headless development without learning big frameworks. Lightweight, vanilla PHP and simple jQuery - this CMS is for you.
+Right now, my focus is 100% on deep thinking and slowly growing with community. If you want real headless development without learning big frameworks. Lightweight, vanilla PHP and simple jQuery - this CMS is for you.
 
 **SPA-Cart** — e-commerce Single Page Application. Official site of the project: https://spa-cart.com/
 
