@@ -152,7 +152,7 @@ You can **download completed theme module** here:
 
 https://github.com/olegkhorev/php-spa-cart/blob/main/christmas_theme.zip
 
-Themes files - for example this file
+**Themes files:** for example this file
 
 ```php
 templates/home/body.php
@@ -161,7 +161,7 @@ templates/home/body.php
 https://github.com/olegkhorev/php-spa-cart/blob/main/templates/home/body.php
 
 
-you can copy to
+you need to copy to
 
 ```php
 templates/themes/OlegKhorev/SampleTheme/home/body.php
@@ -171,7 +171,7 @@ https://github.com/olegkhorev/php-spa-cart/blob/main/templates/themes/OlegKhorev
 
 and change it any way. That step will allow you easy create new theme.
 
-Style for this theme should be under
+CSS styles file for this theme should be under
 
 ```php
 templates/modules/OlegKhorev/SampleTheme/styles.css
