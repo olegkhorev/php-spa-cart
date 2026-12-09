@@ -204,19 +204,19 @@ https://llmstxtgenerate.com/
 ### Customer area
 [![SPA-Cart customer area](https://spa-cart.com/images/codecanyon/customer_area.jpg)](http://demo.spa-cart.com/)
 
----
+-----
 
 ### Custom theme
 [![SPA-Cart dark theme](https://spa-cart.com/images/codecanyon/dark_theme.jpg)](https://demo.spa-cart.com/module/force_theme/sample_theme)
 
----
+-----
 
 ### Christmas theme
 *AI generated HTML*
 
 [![SPA-Cart Christmas theme](https://spa-cart.com/images/codecanyon/christmas_theme_new.jpg)](https://demo.spa-cart.com/module/force_theme/christmas_theme)
 
----
+-----
 
 ### Admin area
 [![SPA-Cart admin area](https://spa-cart.com/images/codecanyon/admin_area.jpg)](https://demoadmin.spa-cart.com/admin/login)
