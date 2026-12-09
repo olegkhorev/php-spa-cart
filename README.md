@@ -214,7 +214,7 @@ https://llmstxtgenerate.com/
 ### Christmas theme
 *AI generated HTML*
 
-[![SPA-Cart Christmas theme](https://spa-cart.com/images/codecanyon/christmas_theme_new.jpg)](https://demo.spa-cart.com/module/force_theme/christmas_theme)
+[![SPA-Cart Christmas theme](https://spa-cart.com/images/codecanyon/christmas_theme_new2.jpg)](https://demo.spa-cart.com/module/force_theme/christmas_theme)
 
 -----
 
