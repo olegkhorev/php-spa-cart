@@ -19,8 +19,8 @@ _Requires authenticated admin privileges; does not affect unauthenticated visito
 _Requires authenticated admin privileges; does not affect unauthenticated visitors or standard customer storefronts. Demo admin area was stored on the same site as customer area._
 
 * **VDB-238058** - Reflected Cross-Site Scripting / XSS (FIXED).
-* **CVE-2024-6129** - Fixed
-* **CVE-2024-6128** - Fixed
+* **CVE-2024-6129** - any system says that it's wrong email or password. SPA-Cart suggests to restore password
+* **CVE-2024-6128** - Quantity below 0 (FIXED)
 
 Please ensure you are using the latest main branch of this repository to maintain a secure environment.
 
