@@ -21,7 +21,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 5;
+  z-index: 6;
   width: 100%;
   height: 100%;
   background: rgba(0, 0, 0, 0.3);
@@ -70,7 +70,7 @@
 .res-item:hover,
 .res-sub-item:hover {
   border: 1px solid #fff;
-  box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.15) !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.1) !important;
 }
 .res-item:hover {
   border: 1px solid #fff !important;
@@ -420,9 +420,9 @@
   position: fixed !important;
   z-index: 11;
   background: #fff;
-  top: 83px !important;
+  top: 80px !important;
   left: -500px;
-  max-height: calc(100% - 83px);
+  max-height: calc(100% - 80px);
   overflow-x: hidden;
   overflow-y: auto;
   border: 0;
@@ -956,7 +956,9 @@
 }
 @media only screen and (max-width: 850px) {
   .scrolled #head {
+/*
     height: 85px;
+*/
   }
   html body.search-form-shown .filter_switcher {
     display: none !important;
@@ -991,9 +993,13 @@
   html body .res-name {
     white-space: normal;
   }
+  .left_filter h2 {
+    padding: 0px 15px 0px 15px;
+    line-height: 40px;
+  }
   html body.withfilter.filteropen:not(.search-form-shown) .left_filter {
     display: block !important;
-    padding: 0 20px;
+    padding: 5px 20px 0 20px;
     box-sizing: border-box;
   }
   .arrow span {
@@ -1175,9 +1181,8 @@
     display: block;
     width: 100% !important;
   }
-  #body-help .main-container, form[name="ticketform"], form[name="testimonialform"] {
-    padding: 0 20px;
-    box-sizing: border-box;
+  #body-help .main-container .padding-page {
+    padding-top: 0;
   }
 }
 @media only screen and (max-height: 500px) {
@@ -1482,6 +1487,14 @@
   }
 }
 @media only screen and (max-width: 500px) {
+  .top_notifications {
+    width: 80%;
+  }
+  .top_notifications .top_toast {
+    width: 100%;
+    font-size: 1rem;
+    margin-left: -10px;
+  }
   .instant-search, .search {
     width: 280px;
   }

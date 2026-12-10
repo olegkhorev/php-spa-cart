@@ -460,6 +460,7 @@ h1.font-serif {
     cursor: pointer !important;
 }
 .searchform_mobile input {
+    box-sizing: border-box;
     border-radius: 100px;
     background: rgb(249 250 251 / var(--tw-bg-opacity, 1)) !important;
     border: 1px solid #e5e7eb !important;
@@ -512,7 +513,7 @@ button:not(.w-full):not(.add2cart-product) {
     left: 6px !important;
 }
 .res-name {
-    min-height: 35px;
+    /*min-height: 35px;*/
 }
 .home-tabs li, .product-tabs li {
     line-height: 42px;
@@ -539,6 +540,19 @@ button:not(.w-full):not(.add2cart-product) {
 }
 .res-item a.save2wl {
     height: 38px;
+    box-sizing: border-box;
+}
+.carousel-wrapper {
+    height: 420px;
+}
+body .res-zoom {
+
+}
+.controls > .button-left {
+    background: linear-gradient(to right, rgb(248, 249, 250), rgba(255, 255, 255, 0.1));
+}
+.controls > .button-right {
+    background: linear-gradient(to left, rgb(248, 249, 250), rgba(255, 255, 255, 0.1));
 }
 @media (max-width: 1800px) {
     :is(#home-tabs, .home-tabs-wrap) .home-tabs, #product-tabs .product-tabs {
@@ -1090,15 +1104,6 @@ button:not(.w-full):not(.add2cart-product) {
 }
 
 /* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */
-*,
-::after,
-::before {
-    box-sizing: border-box;
-    border-width: 0;
-    border-style: solid;
-    border-color: #e5e7eb
-}
-
 ::after,
 ::before {
     --tw-content: ''
@@ -1311,7 +1316,15 @@ button {
 .container {
     width: 100%
 }
-
+input#sub-email {
+    box-sizing: border-box;
+}
+.options-error {
+    background: transparent;
+}
+#send_message_box input#is_msg {
+    top: 5px;
+}
 @media (min-width: 640px) {
     .container {
     max-width: 640px
@@ -2301,7 +2314,7 @@ button {
         top: 100px !important;
     }
     html body.withfilter .filter_switcher svg {
-        margin-left: 3px;
+        margin-left: 0px;
     }
     #minicart span.mt-1 {
         display: none;

@@ -322,7 +322,7 @@ function get_template_contents($filename, $force = false, $compile_only = false)
             $add .= $v.'/';
         }
 
-        $fp = fopen($cache.'/'.$filename, 'w');
+        $fp = fopen($cache.'/'.$filename, 'w+');
         fputs($fp, $content);
         fclose($fp);
         $templates[$lng][$filename] = filemtime(SITE_ROOT.'/templates/'.$filename);
@@ -742,9 +742,14 @@ function func_put_css_content($from_file, $to_file, $template_var_name, $templat
 {
     global $db, $templates;
 
+    if (!file_exists($from_file))
+        return false;
+
     if (!file_exists($to_file) || $templates[$template_var][$template_var_name] != filemtime($from_file) || DEVELOPMENT || $force_parse) {
         $content = file_get_contents($from_file);
-        file_put_contents($to_file, $content);
+        $fp = fopen($to_file, 'w+');
+        fputs($fp, $content);
+        fclose($fp);
         $exists = $db->field("SELECT id FROM templates WHERE lng='".$template_var."' AND template='".$template_var_name."'");
         if ($exists) {
             $db->query("UPDATE templates SET time='".filemtime($from_file)."' WHERE lng='".$template_var."' AND template='".$template_var_name."'");
@@ -757,6 +762,9 @@ function func_put_css_content($from_file, $to_file, $template_var_name, $templat
 function func_put_javascript_content($from_file, $to_file, $template_var_name, $template_var, $force_parse = false, $is_module_script = false)
 {
     global $db, $templates, $lng;
+
+    if (!file_exists($from_file))
+        return false;
 
     if (!file_exists($to_file) || $templates[$template_var][$template_var_name] != filemtime($from_file) || DEVELOPMENT || $force_parse) {
         $script = file_get_contents($from_file);
@@ -819,7 +827,9 @@ function func_put_javascript_content($from_file, $to_file, $template_var_name, $
  */'.$packed;
         }
 
-        file_put_contents($to_file, $packed);
+        $fp = fopen($to_file, 'w+');
+        fputs($fp, $packed);
+        fclose($fp);
         $exists = $db->field("SELECT id FROM templates WHERE lng='".$template_var."' AND template='".$template_var_name."'");
         if ($exists) {
             $db->query("UPDATE templates SET time='".filemtime($from_file)."' WHERE lng='".$template_var."' AND template='".$template_var_name."'");

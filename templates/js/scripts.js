@@ -93,7 +93,7 @@ $(document).on("keyup", function (e) {
           url: "/subscribe?email=" + $("#sub-email").val(),
         }).done(function (r) {
           func_disable_button($('#foot-subscribe button'), 1);
-          alert(r);
+          show_notice(r);
           $(".alert_message").css("top", "150px");
           unfade();
         });

@@ -11,7 +11,7 @@
 {if $get['0'] != 'brands'}
 {if $filter['brandid']}
 <h4>{lng[Brands]}</h4>
-<div class="selected-filter" data-id="{$filter['brandid']}" data-what="brand">{$filter['brand']['name']} (x)</div>
+<div class="selected-filter" data-id="{$filter['brandid']}" data-what="brand">{$filter['brand']['name']}</div>
 {elseif $brands}
 <h4 class="pointer">{lng[Brands]}</h4>
 <ul data-what="brand">
@@ -24,7 +24,7 @@
 
 {if $filter['price']}
 <h4>{lng[Price]}</h4>
-<div class="selected-filter" data-id="{$filter['price']}" data-what="price">{$filter['price']} (x)</div>
+<div class="selected-filter" data-id="{$filter['price']}" data-what="price">{$filter['price']}</div>
 {elseif $prices}
 <h4 class="pointer">{lng[Price]}</h4>
 <ul data-what="price">

@@ -106,7 +106,7 @@ function restore_password() {
       $(".res_p div").html(r);
       $(".res_p button").on("click", function () {
         $.ajax({ url: "/res_p?r=" + $(".res_p input").val() });
-        $(".res_p").remove();
+        $(".fade").click();
         bc = false;
         show_notice("{lng[Link to change the password has been sent to your email.]}");
       });

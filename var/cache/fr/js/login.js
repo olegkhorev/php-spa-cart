@@ -17,7 +17,8 @@ function login_popup(what) {
 
   if (mobile_screen > $(window).width()) {
     if (what == "W")
-      alert("Vous devez être connecté pour accéder à cette page");
+      show_notice("Vous devez être connecté pour accéder à cette page");
+
     return true;
   }
 
@@ -105,9 +106,9 @@ function restore_password() {
       $(".res_p div").html(r);
       $(".res_p button").on("click", function () {
         $.ajax({ url: "/res_p?r=" + $(".res_p input").val() });
-        $(".res_p").remove();
+        $(".fade").click();
         bc = false;
-        alert("Link to change the password has been sent to your email");
+        show_notice("Link to change the password has been sent to your email.");
       });
     });
   });

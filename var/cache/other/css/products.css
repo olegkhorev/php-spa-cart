@@ -233,16 +233,43 @@ table.product-options {
   position: relative;
 }
 .left_filter ul li:before {
-  content: "\00B7";
-  font-size: 42px;
-  line-height: 16px;
-  position: absolute;
-  left: -15px;
-  top: 11px;
+    content: "";
+    font-size: 42px;
+    line-height: 16px;
+    position: absolute;
+    left: -20px;
+    top: 22px;
+    background: var(--theme-color);
+    width: 10px;
+    height: 3px;
+    border-radius: 10px;
 }
 .left_filter ul li,
 .selected-filter {
   text-decoration: none !important;
+  position: relative;
+}
+.selected-filter:before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  background: var(--theme-color);
+  width: 12px;
+  height: 3px;
+  border-radius: 10px;
+  transform: rotate(45deg);
+}
+.selected-filter:after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  background: var(--theme-color);
+  width: 12px;
+  height: 3px;
+  border-radius: 10px;
+  transform: rotate(-45deg);
 }
 .left_filter ul.filter-attr {
   padding-left: 10px;
@@ -272,7 +299,7 @@ table.product-options {
 .selected-filter {
   cursor: pointer;
   text-decoration: underline;
-  padding: 0 0 15px 25px;
+  padding: 0 0 15px 30px;
   margin: -10px 0 0 0;
 }
 .selected-filter:hover {

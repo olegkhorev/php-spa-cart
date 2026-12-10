@@ -161,10 +161,7 @@
 &nbsp; <button type="button" onclick="javascript: self.location='/admin/export?product=<?php echo $product['productid'];?>';">Export</button>
 &nbsp; <button type="button" onclick="javascript: if (confirm('', $(this)) || confirmed) { document.pform.mode.value='clone'; document.pform.submit(); }">Clone product</button>
 &nbsp; <button type="button" onclick="javascript: window.open('<?php echo $current_location;?>/product/<?php echo $product['productid'];?>', '');">View product</button>
-&nbsp; &nbsp; &nbsp; &nbsp;
-&nbsp; &nbsp; &nbsp; &nbsp;
-&nbsp; &nbsp; &nbsp; &nbsp;
-<button type="button" onclick="javascript: if (confirm('', $(this)) || confirmed) { document.pform.mode.value='delete'; document.pform.submit(); }">Delete</button>
+&nbsp; <button type="button" onclick="javascript: if (confirm('', $(this)) || confirmed) { document.pform.mode.value='delete'; document.pform.submit(); }">Delete</button>
 <?php } ?>
 </div>
  </td>

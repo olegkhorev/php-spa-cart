@@ -89,10 +89,10 @@ body .res-item:hover {
   border: 0px !important;
 }
 .controls > .button-right {
-  background: linear-gradient(to left, #000, rgba(255, 255, 255, 0.1));
+  background: linear-gradient(to left, #000, rgba(0, 0, 0, 0.1));
 }
 .controls > .button-left {
-  background: linear-gradient(to right, #000, rgba(255, 255, 255, 0.1));
+  background: linear-gradient(to right, #000, rgba(0, 0, 0, 0.1));
 }
 .res-name a {
   color: #fff !important;

@@ -12,7 +12,6 @@
 <script src='https://www.google.com/recaptcha/api.js?onload=recaptchaOnload&render=explicit' async defer></script>
 {/if}
 <h1>{lng[Contact us]}</h1>
-<br />
 <form method="POST" name="help" id="help_form" class="ajax-form">
 <input type="hidden" name="mode" value="send">
 

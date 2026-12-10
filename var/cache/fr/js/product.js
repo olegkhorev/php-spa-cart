@@ -82,12 +82,12 @@ function product_clicks() {
         }).done(function (r) {
           func_disable_button($('.gift_cards button'), 1);
           if (r) {
-            alert("Gift Card added to cart");
+            show_notice("Gift Card added to cart");
             $("#minicart").html(r);
             $("#head_mobile #minicart, #minicart-mobile").html(r);
             cart_clicks();
           } else {
-            alert("Please, enter numeric value");
+            show_notice("Please, enter numeric value");
           }
         });
       }
@@ -1086,7 +1086,7 @@ function product_options(o) {
       if (cnt == cnt2) {
         $('[name="options_ex"]').val(1);
         bc = false;
-        alert("Cette option n'est pas disponible");
+        show_notice("Cette option n'est pas disponible");
       } else {
         $('[name="options_ex"]').val(0);
       }
@@ -1182,7 +1182,7 @@ function product_options(o) {
     if (!ex_ok) {
       $('[name="options_ex"]').val(1);
       bc = false;
-      alert("Cette option n'est pas disponible");
+      show_notice("Cette option n'est pas disponible");
     } else $('[name="options_ex"]').val(0);
   }
 
@@ -1870,7 +1870,7 @@ function add_to_cart(productid, is_quick, button) {
     unload();
     func_disable_button($(button), 1);
     if (r == "1") {
-      alert("S'il vous plaît, sélectionnez options");
+      show_notice("S'il vous plaît, sélectionnez options");
       return false;
     }
 
@@ -2022,7 +2022,7 @@ function send_to_friend() {
 
 function add_review() {
   if (!$('#tab-5 [name="rating"]').val()) {
-    alert("Please, select your rating.");
+    show_notice("Please, select your rating.");
     return false;
   }
 
@@ -2044,15 +2044,15 @@ function add_review() {
   }).done(function (r) {
     unload();
     if (r == "1") {
-      alert("S'il vous plaît, entrez votre nom et votre message");
+      show_notice("S'il vous plaît, entrez votre nom et votre message");
       return false;
     } else if (r == "2") {
       recaptchaOnload();
-      alert("Captcha est incorrect");
+      show_notice("Captcha est incorrect");
       return false;
     } else if (r == "3") {
       recaptchaOnload();
-      alert("Votre commentaire a été envoyé à la modération");
+      show_notice("Votre commentaire a été envoyé à la modération");
       $('#tab-5 [name="name"]').val("");
       $('#tab-5 [name="message"]').val("");
       return false;
@@ -2068,7 +2068,7 @@ function add_wishlist(id) {
       $('.mobile_wishlist_link').click();
     }
 
-    alert("Produit a été ajouté à votre liste de Souhaits");
+    show_notice("Produit a été ajouté à votre liste de Souhaits");
   });
 }
 
@@ -2081,19 +2081,20 @@ function buy_one_click(pid) {
     "",
     "buy_one_click",
   );
+
   $(".buy_one_click a.main-button").on("click", function () {
     var val = $(".buy_one_click input").val();
     if (!val) return false;
     $.ajax({
       url: current_location + "/buy1click?productid=" + pid + "&phone=" + val,
     }).done(function (r) {
-      $(".buy_one_click").remove();
+      $(".fade").click();
       if (r == "N") {
-        alert(
+        show_notice(
           "Vous pouvez exiger vente rapide, pas plus d'une fois toutes les 10 secondes",
         );
       } else {
-        alert("S'il vous plaît, donnez-nous quelques minutes pour recevoir votre demande");
+        show_notice("S'il vous plaît, donnez-nous quelques minutes pour recevoir votre demande");
       }
     });
 

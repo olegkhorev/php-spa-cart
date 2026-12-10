@@ -29,10 +29,13 @@ foreach ($products as $k=>$v) {
 
 echo '<pre>';
 $dimensions = array(
-	array(100, 100),
-	array(2000, 4000),
-	array(234, 200),
+	array(50, 50),
+	array(65, 65),
+	array(80, 80),
 	array(95, 95),
+	array(100, 100),
+	array(234, 200),
+	array(2000, 4000),
 );
 
 $products_photos = $db->all("SELECT * FROM products_photos ORDER BY photoid");

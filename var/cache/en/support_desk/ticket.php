@@ -25,7 +25,6 @@
 <input type="hidden" name="productid" value="<?php echo $product['productid'];?>">
 
 <h1>New ticket</h1>
-<br />
 
 <div class="ticket-div">
 <?php if (!$login) {?>

@@ -326,15 +326,15 @@ $userAgent = strtolower($_SERVER['HTTP_USER_AGENT']);
 
 if (preg_match('/msie/', $userAgent) || preg_match('/rv:11.0/', $userAgent)) {
     $template['ie'] = true;
-    $template['browser'] = 1;
+    $template['browser'] = 'ie';
 } elseif (preg_match('/opera/', $userAgent)) {
-    $template['browser'] = 4;
+    $template['browser'] = 'opera';
 } elseif (preg_match('/chrome/', $userAgent)) {
-    $template['browser'] = 2;
+    $template['browser'] = 'chrome';
 } elseif (preg_match('/safari/', $userAgent)) {
-    $template['browser'] = 3;
+    $template['browser'] = 'safari';
 } else {
-    $template['browser'] = 5;
+    $template['browser'] = 'ff';
 }
 
 if ($_SERVER['HTTP_X_REQUESTED_WITH'] == 'XMLHttpRequest' || $get['0'] == 'ajax') {

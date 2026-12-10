@@ -54,7 +54,7 @@ pw_form["con_pswd"] = "Подтвердите пароль";
 
       if ($("input[name=new_pswd]").val() != $("input[name=con_pswd]").val()) {
         er.show();
-        alert("Пожалуйста, введите в поле правильный пароль для подтверждения");
+        show_notice("Please, enter correct confirm password field.");
         return false;
       } else e.hide();
 

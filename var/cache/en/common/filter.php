@@ -11,7 +11,7 @@
 <?php if ($get['0'] != 'brands') {?>
 <?php if ($filter['brandid']) {?>
 <h4>Brands</h4>
-<div class="selected-filter" data-id="<?php echo $filter['brandid'];?>" data-what="brand"><?php echo $filter['brand']['name'];?> (x)</div>
+<div class="selected-filter" data-id="<?php echo $filter['brandid'];?>" data-what="brand"><?php echo $filter['brand']['name'];?></div>
 <?php } else if ($brands) {?>
 <h4 class="pointer">Brands</h4>
 <ul data-what="brand">
@@ -24,7 +24,7 @@
 
 <?php if ($filter['price']) {?>
 <h4>Price</h4>
-<div class="selected-filter" data-id="<?php echo $filter['price'];?>" data-what="price"><?php echo $filter['price'];?> (x)</div>
+<div class="selected-filter" data-id="<?php echo $filter['price'];?>" data-what="price"><?php echo $filter['price'];?></div>
 <?php } else if ($prices) {?>
 <h4 class="pointer">Price</h4>
 <ul data-what="price">

@@ -182,7 +182,7 @@ if ($search_products) {
 <tr>
  <th style="width:10px"></th>
  <th><a href="/admin/products?sort=sku<?php echo $direction; ?>">{lng[SKU]}</a></th>
- <th style="width:100%"><a href="/admin/products?sort=name&direction={if $_GET['direction']}0{else}1{/if}">{lng[Product name]}</a></th>
+ <th style="width:100%"><a href="/admin/products?sort=name&direction={if $_GET['direction']}0{else}1{/if}">{lng[Product]}</a></th>
  <th><a href="/admin/products?sort=price<?php echo $direction; ?>">{lng[Price]}</a></th>
  <th><a href="/admin/products?sort=avail<?php echo $direction; ?>">{lng[In stock]}</a></th>
  <th>{lng[Status]}</th>
@@ -201,8 +201,13 @@ if ($search_products) {
         '</td>
  <td><label>{lng[Product name]}</label><a href="/admin/products/' .
         $v["productid"] .
-        '">' .
-        $v["name"] .
+        '">';
+?>
+{if $v['photo']}
+{product_image image=`$v['photo']` new_width=50 new_height=50 center=1} &nbsp;
+{/if}
+<?php
+        echo $v["name"] .
         '</a></td>
  <td class="no-word-break"><label>{lng[Price]}</label><input type="text" size="10" name="posted_data[' .
         $v["productid"] .

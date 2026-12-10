@@ -42,13 +42,13 @@ function quote_comment_html(id, name) {
 function new_comment() {
   document.blogform.comment.value = $("#newrecord").html();
   if (!document.blogform.comment.value) {
-    alert("Bitte geben Sie Ihrem Kommentar.");
+    show_notice("Bitte geben Sie Ihrem Kommentar.");
     document.blogform.comment.focus();
     return false;
   }
 
   if (document.blogform.new_name && !document.blogform.new_name.value) {
-    alert("Bitte geben Sie Ihren Namen");
+    show_notice("Bitte geben Sie Ihren Namen");
     document.blogform.new_name.focus();
     return false;
   }

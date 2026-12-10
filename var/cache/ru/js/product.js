@@ -82,12 +82,12 @@ function product_clicks() {
         }).done(function (r) {
           func_disable_button($('.gift_cards button'), 1);
           if (r) {
-            alert("Gift Card added to cart");
+            show_notice("Gift Card added to cart");
             $("#minicart").html(r);
             $("#head_mobile #minicart, #minicart-mobile").html(r);
             cart_clicks();
           } else {
-            alert("Please, enter numeric value");
+            show_notice("Please, enter numeric value");
           }
         });
       }
@@ -1086,7 +1086,7 @@ function product_options(o) {
       if (cnt == cnt2) {
         $('[name="options_ex"]').val(1);
         bc = false;
-        alert("Такое сочетание опций недоступно");
+        show_notice("Такое сочетание опций недоступно");
       } else {
         $('[name="options_ex"]').val(0);
       }
@@ -1182,7 +1182,7 @@ function product_options(o) {
     if (!ex_ok) {
       $('[name="options_ex"]').val(1);
       bc = false;
-      alert("Такое сочетание опций недоступно");
+      show_notice("Такое сочетание опций недоступно");
     } else $('[name="options_ex"]').val(0);
   }
 
@@ -1870,7 +1870,7 @@ function add_to_cart(productid, is_quick, button) {
     unload();
     func_disable_button($(button), 1);
     if (r == "1") {
-      alert("Пожалуйста, выберите варианты");
+      show_notice("Пожалуйста, выберите варианты");
       return false;
     }
 
@@ -2022,7 +2022,7 @@ function send_to_friend() {
 
 function add_review() {
   if (!$('#tab-5 [name="rating"]').val()) {
-    alert("Please, select your rating.");
+    show_notice("Please, select your rating.");
     return false;
   }
 
@@ -2044,15 +2044,15 @@ function add_review() {
   }).done(function (r) {
     unload();
     if (r == "1") {
-      alert("Пожалуйста, введите ваше имя и сообщение");
+      show_notice("Пожалуйста, введите ваше имя и сообщение");
       return false;
     } else if (r == "2") {
       recaptchaOnload();
-      alert("Captcha неверна");
+      show_notice("Captcha неверна");
       return false;
     } else if (r == "3") {
       recaptchaOnload();
-      alert("Ваш отзыв отправлен на модерацию");
+      show_notice("Ваш отзыв отправлен на модерацию");
       $('#tab-5 [name="name"]').val("");
       $('#tab-5 [name="message"]').val("");
       return false;
@@ -2068,7 +2068,7 @@ function add_wishlist(id) {
       $('.mobile_wishlist_link').click();
     }
 
-    alert("Товар был добавлен в список желаний");
+    show_notice("Товар был добавлен в список желаний");
   });
 }
 
@@ -2081,19 +2081,20 @@ function buy_one_click(pid) {
     "",
     "buy_one_click",
   );
+
   $(".buy_one_click a.main-button").on("click", function () {
     var val = $(".buy_one_click input").val();
     if (!val) return false;
     $.ajax({
       url: current_location + "/buy1click?productid=" + pid + "&phone=" + val,
     }).done(function (r) {
-      $(".buy_one_click").remove();
+      $(".fade").click();
       if (r == "N") {
-        alert(
+        show_notice(
           "Вы можете запрашивать быструю продажу не чаще одного раза в 10 секунд",
         );
       } else {
-        alert("Пожалуйста, дайте нам несколько минут для получения вашего запроса");
+        show_notice("Пожалуйста, дайте нам несколько минут для получения вашего запроса");
       }
     });
 

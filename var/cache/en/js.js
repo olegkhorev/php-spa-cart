@@ -1,3 +1,84 @@
+/*!
+ * jQuery UI Touch Punch 0.2.3
+ *
+ * Copyright 2011–2014, Dave Furfero
+ * Dual licensed under the MIT or GPL Version 2 licenses.
+ *
+ * Depends:
+ *  jquery.ui.widget.js
+ *  jquery.ui.mouse.js
+ */
+!(function (a) {
+  function f(a, b) {
+    if (!(a.originalEvent.touches.length > 1)) {
+      a.preventDefault();
+      var c = a.originalEvent.changedTouches[0],
+        d = document.createEvent("MouseEvents");
+      (d.initMouseEvent(
+        b,
+        !0,
+        !0,
+        window,
+        1,
+        c.screenX,
+        c.screenY,
+        c.clientX,
+        c.clientY,
+        !1,
+        !1,
+        !1,
+        !1,
+        0,
+        null,
+      ),
+        a.target.dispatchEvent(d));
+    }
+  }
+  if (((a.support.touch = "ontouchend" in document), a.support.touch)) {
+    var e,
+      b = a.ui.mouse.prototype,
+      c = b._mouseInit,
+      d = b._mouseDestroy;
+    ((b._touchStart = function (a) {
+      var b = this;
+      !e &&
+        b._mouseCapture(a.originalEvent.changedTouches[0]) &&
+        ((e = !0),
+        (b._touchMoved = !1),
+        f(a, "mouseover"),
+        f(a, "mousemove"),
+        f(a, "mousedown"));
+    }),
+      (b._touchMove = function (a) {
+        e && ((this._touchMoved = !0), f(a, "mousemove"));
+      }),
+      (b._touchEnd = function (a) {
+        e &&
+          (f(a, "mouseup"),
+          f(a, "mouseout"),
+          this._touchMoved || f(a, "click"),
+          (e = !1));
+      }),
+      (b._mouseInit = function () {
+        var b = this;
+        (b.element.bind({
+          touchstart: a.proxy(b, "_touchStart"),
+          touchmove: a.proxy(b, "_touchMove"),
+          touchend: a.proxy(b, "_touchEnd"),
+        }),
+          c.call(b));
+      }),
+      (b._mouseDestroy = function () {
+        var b = this;
+        (b.element.unbind({
+          touchstart: a.proxy(b, "_touchStart"),
+          touchmove: a.proxy(b, "_touchMove"),
+          touchend: a.proxy(b, "_touchEnd"),
+        }),
+          d.call(b));
+      }));
+  }
+})(jQuery);
 /**
 * Flirtle
 * Copyright (c) Flirtle.com
@@ -395,11 +476,13 @@ function ajax_clicks() {
   });
 
   $(
-    "#menu a, a.ajax_link, .account-invoices-list a, .button_ajax_link, .ajax_mobile_link, .logo-link, .bread_crumbs a, #subcategories a, .brands a, .test-links a, .foot a, .cart_product_link",
+    "#menu a, a.ajax_link, .account-invoices-list a, .button_ajax_link, .ajax_mobile_link, .logo-link, .bread_crumbs a, #subcategories a, .brands a, .test-links a, .foot a, .cart_product_link, .ajax_link_mobile",
   )
     .unbind("click")
     .on("click", function (e) {
       if ($(this).hasClass("no-ajax")) return true;
+
+      if ($(this).hasClass("ajax_link_mobile") && mobile_screen < $(window).width()) return false;
 
       if ($(this).closest(".product_popup").length) $(".fade").click();
 
@@ -480,6 +563,7 @@ function ajax_clicks() {
       return false;
     });
 
+  cart_clicks();
   try {
     login_clicks();
     register_actions();
@@ -1092,10 +1176,10 @@ function close_ticket(id, what) {
   if (what == "1") {
     $("#ticket-status-" + id).html("Closed");
     var sid = "C";
-    alert("Ticket closed");
+    show_notice("Ticket closed");
   } else {
     $("#ticket-status-" + id).html("Cancelled");
-    alert("Ticket cancelled");
+    show_notice("Ticket cancelled");
     var sid = "3";
   }
 
@@ -1216,6 +1300,36 @@ function search_form_init() {
   $('.search-popup .close-popup').on('click', function() {
     $('.search-fade').click();
   });
+}
+
+var top_notifications;
+const removeTop_toast = (top_toast) => {
+  top_toast.classList.add("hide");
+  if (top_toast.timeoutId) clearTimeout(top_toast.timeoutId); // Clearing the timeout for the top_toast
+  setTimeout(() => top_toast.remove(), 500); // Removing the top_toast after 500ms
+};
+
+const createTop_toast = (text, timer, type) => {
+  if (!type) type = "";
+
+  var top_toast = document.createElement("li");
+  top_toast.className = `top_toast success ${type}`;
+  top_toast.innerHTML = `<div class="top_column">
+                        <span>${text}</span>
+                    </div>
+                    <i>×</i>`;
+
+  top_toast.style.setProperty("--duration", parseInt(timer) / 1000 + "s");
+  top_notifications = document.querySelector(".top_notifications");
+  top_notifications.append(top_toast);
+  top_toast.timeoutId = setTimeout(() => removeTop_toast(top_toast), timer);
+  top_toast.addEventListener("click", () => removeTop_toast(top_toast));
+};
+
+function show_notice(text, delay, type) {
+  if (!delay) delay = 4000;
+
+  createTop_toast(text, delay, type);
 }/**
 * SPA-Cart
 * Copyright (c) Oleg Khorev
@@ -2559,12 +2673,12 @@ function product_clicks() {
         }).done(function (r) {
           func_disable_button($('.gift_cards button'), 1);
           if (r) {
-            alert("Gift Card added to cart");
+            show_notice("Gift Card added to cart");
             $("#minicart").html(r);
             $("#head_mobile #minicart, #minicart-mobile").html(r);
             cart_clicks();
           } else {
-            alert("Please, enter numeric value");
+            show_notice("Please, enter numeric value");
           }
         });
       }
@@ -3563,7 +3677,7 @@ function product_options(o) {
       if (cnt == cnt2) {
         $('[name="options_ex"]').val(1);
         bc = false;
-        alert("This options combination is not available");
+        show_notice("This options combination is not available");
       } else {
         $('[name="options_ex"]').val(0);
       }
@@ -3659,7 +3773,7 @@ function product_options(o) {
     if (!ex_ok) {
       $('[name="options_ex"]').val(1);
       bc = false;
-      alert("This options combination is not available");
+      show_notice("This options combination is not available");
     } else $('[name="options_ex"]').val(0);
   }
 
@@ -4347,7 +4461,7 @@ function add_to_cart(productid, is_quick, button) {
     unload();
     func_disable_button($(button), 1);
     if (r == "1") {
-      alert("Please, select options");
+      show_notice("Please, select options");
       return false;
     }
 
@@ -4499,7 +4613,7 @@ function send_to_friend() {
 
 function add_review() {
   if (!$('#tab-5 [name="rating"]').val()) {
-    alert("Please, select your rating.");
+    show_notice("Please, select your rating.");
     return false;
   }
 
@@ -4521,15 +4635,15 @@ function add_review() {
   }).done(function (r) {
     unload();
     if (r == "1") {
-      alert("Please, enter your name and message");
+      show_notice("Please, enter your name and message");
       return false;
     } else if (r == "2") {
       recaptchaOnload();
-      alert("Captcha is incorrect");
+      show_notice("Captcha is incorrect");
       return false;
     } else if (r == "3") {
       recaptchaOnload();
-      alert("Your review has been sent to moderation");
+      show_notice("Your review has been sent to moderation");
       $('#tab-5 [name="name"]').val("");
       $('#tab-5 [name="message"]').val("");
       return false;
@@ -4545,7 +4659,7 @@ function add_wishlist(id) {
       $('.mobile_wishlist_link').click();
     }
 
-    alert("Product has been added to your Wishlist");
+    show_notice("Product has been added to your Wishlist");
   });
 }
 
@@ -4558,6 +4672,7 @@ function buy_one_click(pid) {
     "",
     "buy_one_click",
   );
+
   $(".buy_one_click a.main-button").on("click", function () {
     var val = $(".buy_one_click input").val();
     if (!val) return false;
@@ -4566,11 +4681,11 @@ function buy_one_click(pid) {
     }).done(function (r) {
       $(".buy_one_click").remove();
       if (r == "N") {
-        alert(
+        show_notice(
           "You can require quick sale not more than once per 10 seconds",
         );
       } else {
-        alert("Please, allow us a few minutes to receive your request");
+        show_notice("Please, allow us a few minutes to receive your request");
       }
     });
 
@@ -4768,8 +4883,8 @@ function cart_clicks() {
         dataType: "json",
         url: "/cart",
         error: function () {
-          alert(
-            "We cannot process this request. Please, contact site administrator.",
+          show_notice(
+            "We cannot process this request. Please, contact us.",
           );
         },
         success: function (r) {
@@ -4853,22 +4968,35 @@ function cart_clicks() {
   $(".wishlist-link")
     .unbind("click")
     .on("click", function () {
+      console.log('1');
+      if (mobile_screen > $(window).width()) {
+        console.log('2');
+        $("body").append(
+          '<a class="ajax_link hidden click_history" href="/wishlist"></a>',
+        );
+    
+        ajax_clicks();
+        $(".click_history").click();
+        $(".click_history").remove();
+        return false;
+      }
+      
       $(".wl_popup").remove();
       $("body").append(
         '<div class="load hidden"><span class="close close-popup">x</span></div>',
       );
+      fade();
       $.ajax({
         dataType: "json",
         url: "/wishlist",
         error: function () {
-          alert(
-            "We cannot process this request. Please, contact site administrator.",
+          show_notice(
+            "We cannot process this request. Please, contact us.",
           );
         },
         success: function (r) {
           $(".load").html('<span class="close close-popup">x</span>' + r[0]);
           unload();
-          fade();
           $(".load").addClass("popup wl_popup").removeClass("load");
           var top =
             $(window).scrollTop() +
@@ -4977,8 +5105,8 @@ function cart_clicks() {
         dataType: "json",
         url: "/checkout",
         error: function () {
-          alert(
-            "We cannot process this request. Please, contact site administrator.",
+          show_notice(
+            "We cannot process this request. Please, contact us.",
           );
         },
         success: function (r) {
@@ -5316,7 +5444,7 @@ function checkout_actions() {
         success: function (data) {
           func_disable_button($('#checkout_user_form button'), 1);
           if (data == "Email") {
-            alert("Enterd email already registered for another user");
+            show_notice("Enterd email already registered for another user");
           } else {
             $("#place_order").animate({ opacity: 1 }, 200);
             $("#place_order *").attr("disabled", false);
@@ -5359,7 +5487,7 @@ function checkout_actions() {
               })
               .then(function (result) {
                 func_disable_button($('#place_order button'), 1);
-                alert("Unable to redirect to Stripe");
+                show_notice("Unable to redirect to Stripe");
                 // If `redirectToCheckout` fails due to a browser or network
                 // error, display the localized error message to your customer
                 // using `result.error.message`.
@@ -5437,12 +5565,12 @@ function checkout_actions() {
                         unload();
                         $(".checkout_popup").css("pointer-events", "auto");
                         $(".checkout_popup").css("pointer-events", "auto");
-                        alert("Please, contact site administrator");
+                        show_notice("Please, contact us.");
                       } else if (data == "StripeError") {
                         $("#stripe_token").val("");
                         $("#payment-method-nonce").val("");
                         $(".checkout_popup").css("opacity", 1);
-                        alert("There was error processing your credit card");
+                        show_notice("There was error processing your credit card.");
                       } else {
                         self.location = "/invoice/" + data + "/success";
                       }
@@ -5461,11 +5589,11 @@ function checkout_actions() {
           success: function (data) {
             func_disable_button($('#place_order button'), 1);
             if (data == "Error") {
-              alert("Please, contact site administrator");
+              show_notice("Please, contact us.");
             } else if (data == "StripeError") {
               $("#stripe_token").val("");
               $(".checkout_popup").css("opacity", 1);
-              alert("There was error processing your credit card");
+              show_notice("There was error processing your credit card.");
             } else if (strstr(data, "paypal.com")) {
               $(".checkout_popup").css("pointer-events", "none");
               $("body").append(data);
@@ -5705,7 +5833,7 @@ function checkout_actions() {
         success: function (data) {
           func_disable_button($('#checkout_user_form button'), 1);
           if (data == "Email") {
-            alert("Enterd email already registered for another user");
+            show_notice("Enterd email already registered for another user");
           } else {
             $("#place_order").animate({ opacity: 1 }, 200);
             $("#place_order *").attr("disabled", false);
@@ -5748,7 +5876,7 @@ function checkout_actions() {
               })
               .then(function (result) {
                 func_disable_button($('#place_order button'), 1);
-                alert("Unable to redirect to Stripe");
+                show_notice("Unable to redirect to Stripe");
                 // If `redirectToCheckout` fails due to a browser or network
                 // error, display the localized error message to your customer
                 // using `result.error.message`.
@@ -5826,12 +5954,12 @@ function checkout_actions() {
                         unload();
                         $(".checkout_popup").css("pointer-events", "auto");
                         $(".checkout_popup").css("pointer-events", "auto");
-                        alert("Please, contact site administrator");
+                        show_notice("Please, contact us.");
                       } else if (data == "StripeError") {
                         $("#stripe_token").val("");
                         $("#payment-method-nonce").val("");
                         $(".checkout_popup").css("opacity", 1);
-                        alert("There was error processing your credit card");
+                        show_notice("There was error processing your credit card.");
                       } else {
                         self.location = "/invoice/" + data + "/success";
                       }
@@ -5850,11 +5978,11 @@ function checkout_actions() {
           success: function (data) {
             func_disable_button($('#place_order button'), 1);
             if (data == "Error") {
-              alert("Please, contact site administrator");
+              show_notice("Please, contact us.");
             } else if (data == "StripeError") {
               $("#stripe_token").val("");
               $(".checkout_popup").css("opacity", 1);
-              alert("There was error processing your credit card");
+              show_notice("There was error processing your credit card.");
             } else if (strstr(data, "paypal.com")) {
               $(".checkout_popup").css("pointer-events", "none");
               $("body").append(data);
@@ -6451,13 +6579,13 @@ function quote_comment_html(id, name) {
 function new_comment() {
   document.blogform.comment.value = $("#newrecord").html();
   if (!document.blogform.comment.value) {
-    alert("Please, enter your comment.");
+    show_notice("Please, enter your comment.");
     document.blogform.comment.focus();
     return false;
   }
 
   if (document.blogform.new_name && !document.blogform.new_name.value) {
-    alert("Please, enter your name");
+    show_notice("Please, enter your name");
     document.blogform.new_name.focus();
     return false;
   }

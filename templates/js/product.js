@@ -2088,7 +2088,7 @@ function buy_one_click(pid) {
     $.ajax({
       url: current_location + "/buy1click?productid=" + pid + "&phone=" + val,
     }).done(function (r) {
-      $(".buy_one_click").remove();
+      $(".fade").click();
       if (r == "N") {
         show_notice(
           "{lng[You can require quick sale not more than once per 10 seconds]}",

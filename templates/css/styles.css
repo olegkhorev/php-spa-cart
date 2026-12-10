@@ -550,7 +550,9 @@ box-shadow:         0 1px 2px rgba(0,0,0,.1);
     background: rgba(255, 255, 255, 0.77) !important;
 }
 .scrolled.iphone #head {
+/*
 	background: rgba(255, 255, 255, 1) !important;
+*/
 }
 .scrolled #menu > li {
 	height: 38px;
@@ -2638,11 +2640,8 @@ div.print_div {
     width: 100%;
     box-sizing: border-box;
 }
-#body-help .main-container .content {
-	padding: 0;
-}
 #body-help .main-container .padding-page {
-	padding: 20px 0 0 0;
+	padding: 0px 0 0 0;
 }
 #body-password .main-container .group, #body-login .main-container .group, #body-register .main-container .group, #body-help .main-container .group, form[name="ticketform"] .group, form[name="testimonialform"] .group {
 	max-width: none;

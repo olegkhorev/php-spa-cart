@@ -10,6 +10,7 @@
 <div class="exec_page_js hidden">checkout_actions();checkout_changes();$("#place_order *").attr("disabled", true);coupon_actions();cart_clicks();init_translate();</div>
 <div class="checkout-container">
 <h1><a href="<?php echo $current_location;?>/cart" class="cart-link back-to-cart"><img src="/images/spacer.gif" alt="" /></a>Checkout</h1>
+<br />
 <div style="text-align:left">
 <table style="width:100%;border-spacing:0" class="checkout_products">
 <?php foreach ($products as $v) {?>

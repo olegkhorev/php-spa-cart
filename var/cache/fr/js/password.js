@@ -54,7 +54,7 @@ pw_form["con_pswd"] = "Confirmer le mot de passe";
 
       if ($("input[name=new_pswd]").val() != $("input[name=con_pswd]").val()) {
         er.show();
-        alert("S'il vous plaît, entrez les bonnes champ confirmer le mot de passe");
+        show_notice("Please, enter correct confirm password field.");
         return false;
       } else e.hide();
 
