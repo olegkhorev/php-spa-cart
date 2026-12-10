@@ -24,4 +24,4 @@ _Requires authenticated admin privileges; does not affect unauthenticated visito
 
 Please ensure you are using the latest main branch of this repository to maintain a secure environment.
 
-Versions 1.9.0.3 and below are vulnerabled. Please upgrade to version 2.0.0 where all have been applied.
+Versions 1.9.0.3 and below are vulnerable. Please upgrade to version 2.0.0 where all have been applied.
