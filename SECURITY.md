@@ -6,7 +6,7 @@ The following historical security vulnerabilities have been formally patched and
 * **CVE-2023-4547** - Reflected Cross-Site Scripting (XSS) via brandid/price filters (FIXED).
 * **CVE-2023-4548** - SQL Injection vulnerability via brandid filter (FIXED).
 
-_Legacy vulnerability affecting v1.9.0.3 and earlier; permanently resolved in [Year, 2023] and does not affect modern releases._
+_Legacy vulnerability affecting v1.9.0.3 and earlier; permanently resolved in 2023 and does not affect modern releases._
 
 * **CVE-2024-58304** - Stored Cross-Site Scripting (XSS) via product description (FIXED).
 * **EDB-ID-51919** - Stored XSS was listed by mistake, because the Admin area was hosted on the same folder as the customer area. Admin should be able to use the WYSIWYG editor.
