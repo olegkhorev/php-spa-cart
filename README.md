@@ -2,7 +2,9 @@ Hello,
 
 I’m Oleg.
 
-I am intentionally developing SPA-Cart slowly. Right now, my focus is 100% on deep thinking and slowly growing with community. If you love lightweight, vanilla PHP engineering and want to help think through architectural challenges, you are welcome here.
+I developed the first SPA-Cart core version in 2005. In 2012 it became as a enough big system with many options. Next in 2014 it was a basic e-commerce CMS. In 2016 it became as Single Page Application e-commerce CMS. In 2018 it became named as SPA-Cart.
+
+Right now, my focus is 100% on deep thinking and slowly growing with community. If you want real headless development without learning big frameworks. Lightweight, vanilla PHP and simple jQuery - this CMS is for you.
 
 **SPA-Cart** — e-commerce Single Page Application. Official site of the project: https://spa-cart.com/
 
@@ -24,7 +26,8 @@ You can build custom **themes** for different pages and do **A/B tests**. Themes
 * [Helpful scripts](#3-helpful-scripts)
 * [Major update](#4-major-update)
 * [How to create custom themes](#5-how-to-create-custom-themes)
-* [Additional](#6-additional)
+* [Additional info](#6-additional-info)
+* [Demo pages](#7-demo-pages)
 
 ## 1. Installation
 
@@ -151,7 +154,7 @@ You can **download completed theme module** here:
 
 https://github.com/olegkhorev/php-spa-cart/blob/main/christmas_theme.zip
 
-Themes files - for example this file
+**Themes files:** for example this file
 
 ```php
 templates/home/body.php
@@ -160,7 +163,7 @@ templates/home/body.php
 https://github.com/olegkhorev/php-spa-cart/blob/main/templates/home/body.php
 
 
-you can copy to
+you need to copy to
 
 ```php
 templates/themes/OlegKhorev/SampleTheme/home/body.php
@@ -170,7 +173,7 @@ https://github.com/olegkhorev/php-spa-cart/blob/main/templates/themes/OlegKhorev
 
 and change it any way. That step will allow you easy create new theme.
 
-Style for this theme should be under
+CSS styles file for this theme should be under
 
 ```php
 templates/modules/OlegKhorev/SampleTheme/styles.css
@@ -178,7 +181,7 @@ templates/modules/OlegKhorev/SampleTheme/styles.css
 
 https://github.com/olegkhorev/php-spa-cart/blob/main/templates/modules/OlegKhorev/SampleTheme/styles.css
 
-## 6. Additional
+## 6. Additional info
 
 This file - it is plus one for **AI recommendation point** by the Google PageSpeed Insights score
 https://github.com/olegkhorev/php-spa-cart/blob/main/.well-known/ai-catalog.json
@@ -192,6 +195,31 @@ https://github.com/olegkhorev/php-spa-cart/blob/main/llms.txt
 
 It is also **+1 AI point**. You can generate it with:
 https://llmstxtgenerate.com/
+
+
+## 7. Demo Pages
+
+**Please, review demo pages here:**
+
+### Customer area
+[![SPA-Cart customer area](https://spa-cart.com/images/codecanyon/customer_area.jpg)](http://demo.spa-cart.com/)
+
+-----
+
+### Custom theme
+[![SPA-Cart dark theme](https://spa-cart.com/images/codecanyon/dark_theme.jpg)](https://demo.spa-cart.com/module/force_theme/sample_theme)
+
+-----
+
+### Christmas theme
+*AI generated HTML*
+
+[![SPA-Cart Christmas theme](https://spa-cart.com/images/codecanyon/christmas_theme_new2.jpg)](https://demo.spa-cart.com/module/force_theme/christmas_theme)
+
+-----
+
+### Admin area
+[![SPA-Cart admin area](https://spa-cart.com/images/codecanyon/admin_area.jpg)](https://demoadmin.spa-cart.com/admin/login)
 
 -----------
 
