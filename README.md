@@ -1,6 +1,4 @@
-Hello,
-
-I’m Oleg.
+Pure PHP 8 SPA E-Commerce CMS — No heavy frameworks, single-developer friendly.
 
 I developed the first SPA-Cart core version in 2005. In 2012 it became as a enough big system with many options. Next in 2014 it was a basic e-commerce CMS. In 2016 it became as Single Page Application e-commerce CMS. In 2018 it became named as SPA-Cart.
 
