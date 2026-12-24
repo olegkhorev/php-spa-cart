@@ -211,6 +211,11 @@ https://llmstxtgenerate.com/
 
 -----
 
+### Simple design theme
+[![SPA-Cart simple design theme](https://spa-cart.com/assets/images/simple_cart_theme.jpg)](https://demo.spa-cart.com/module/force_theme/simple_cart_theme)
+
+-----
+
 ### Christmas theme
 *AI generated HTML*
 
