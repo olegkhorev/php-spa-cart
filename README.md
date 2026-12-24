@@ -206,6 +206,11 @@ https://llmstxtgenerate.com/
 
 -----
 
+### Admin area
+[![SPA-Cart admin area](https://spa-cart.com/images/codecanyon/admin_area.jpg)](https://demoadmin.spa-cart.com/admin/login)
+
+-----
+
 ### Simple design theme
 [![SPA-Cart simple design theme](https://spa-cart.com/assets/images/simple_cart_theme.jpg)](https://demo.spa-cart.com/module/force_theme/simple_cart_theme)
 
@@ -220,11 +225,6 @@ https://llmstxtgenerate.com/
 *AI generated HTML*
 
 [![SPA-Cart Christmas theme](https://spa-cart.com/images/codecanyon/christmas_theme_new2.jpg)](https://demo.spa-cart.com/module/force_theme/christmas_theme)
-
------
-
-### Admin area
-[![SPA-Cart admin area](https://spa-cart.com/images/codecanyon/admin_area.jpg)](https://demoadmin.spa-cart.com/admin/login)
 
 -----------
 
