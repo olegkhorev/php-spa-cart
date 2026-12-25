@@ -200,7 +200,7 @@ https://llmstxtgenerate.com/
 **Please, review demo pages here:**
 
 ### Customer area
-[![SPA-Cart customer area](https://spa-cart.com/images/codecanyon/customer_area.jpg)](http://demo.spa-cart.com/)
+[![SPA-Cart customer area](https://spa-cart.com/images/codecanyon/customer_area_smaller.jpg)](http://demo.spa-cart.com/)
 
 -----
 
