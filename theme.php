@@ -34,7 +34,9 @@ if (!$theme_color) {
 	overflow: hidden;
 	z-index: 100;
 	transition: all .4s ease 0s;
+/*
 	box-shadow: 0 1px 5px 3px rgba(0, 0, 0, .1);
+*/
 }
 .admin-area .theme_color {
 	bottom: -276px;
@@ -179,7 +181,7 @@ if ($get['0'] == 'admin') {
 <?php
 } else {
 ?>
-<input type="text" id="theme_color" value="<?php if ($theme_color) echo $theme_color; else echo "e65100"; ?>" />
+<input type="text" id="theme_color" value="<?php if ($theme_color) echo $theme_color; else echo "e65100"; ?>" aria-label="Theme color" />
 <?php
 }
 ?>
@@ -221,7 +223,7 @@ foreach ($colors as $v) {
 </div>
 <div class="clear"></div>
 <br />
-<input type="text" id="theme_color_2" value="<?php if ($theme_color_2) echo $theme_color_2; else echo "2e2e2e"; ?>" />
+<input type="text" id="theme_color_2" value="<?php if ($theme_color_2) echo $theme_color_2; else echo "2e2e2e"; ?>" aria-label="Alternative color" />
 		</td>
 	</tr>
 </table>
