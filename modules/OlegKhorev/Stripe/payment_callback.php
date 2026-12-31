@@ -1,0 +1,48 @@
+<?php
+/**
+* SPA-Cart
+* Copyright (c) Oleg Khorev
+*
+* Released under the MIT License.
+* https://github.com/olegkhorev/php-spa-cart
+*/
+?>
+<?php
+$orderid = addslashes($_GET['orderid']);
+$order = $db->row("SELECT * FROM orders WHERE orderid='".$orderid."' AND payment_key='".addslashes($_GET['key'])."' AND payment_processed='0'");
+if (!$order) {
+    redirect('home');
+}
+
+$_SESSION['cart'] = '';
+func_load('order');
+
+$stripe_skey = $payment_method['param1'];
+\Stripe\Stripe::setApiKey($stripe_skey);
+
+$stripe_session = \Stripe\Checkout\Session::retrieve(
+    $order['payment_session']
+);
+
+$payment_indent = '';
+$transaction_id = '';
+
+if ($stripe_session->payment_intent) {
+    $payment_intent = \Stripe\PaymentIntent::retrieve(
+        $stripe_session->payment_intent
+    );
+
+    $payment_indent = $stripe_session->payment_intent;
+    $transaction_id = $payment_intent['charges']['data'][0]->balance_transaction;
+}
+
+$db->query("UPDATE orders SET payment_processed='1', payment_indent='".addslashes($payment_indent)."', transaction_id='".addslashes($transaction_id)."' WHERE orderid='".$orderid."'");
+order_status($orderid, 2);
+$subject = $company_name.': '.lng('Order').' #'.$orderid.' '.$order_statuses[2];
+$orderinfo = func_orderinfo($orderid);
+$template['order'] = $order = $orderinfo['order'];
+$template['products'] = $orderinfo['products'];
+$template['is_mail'] = 'Y';
+$message = get_template_contents('invoice/body.php');
+func_mail($order['firstname'].' '.$order['lastname'], $order['email'], $config['Company']['orders_department'], $subject, $message);
+func_mail($config['Company']['company_name'], $config['Company']['orders_department'], $order['email'], $subject, $message);
