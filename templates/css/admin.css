@@ -1873,3 +1873,6 @@ a.duplicate_plus {
 :where(.table-w-1000) {
   width: 1000px;
 }
+.payment_methods .lines-table input[type="text"] {
+    background: transparent;
+}

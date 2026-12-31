@@ -107,10 +107,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             'module'	=> $array['module'],
             'comment'	=> $array['comment'],
             'template'	=> $array['template'],
+            'payment'	=> $array['payment'],
             'pos'		=> $db->field("SELECT MAX(pos) FROM modules") + 10
         ];
 
-        $db->array2insert('modules', $to_insert);
+        $moduleid = $db->array2insert('modules', $to_insert);
+        if ($array['payment']) {
+            $to_insert = [
+                'moduleid'      => $moduleid,
+                'name'          => $array['module'],
+                'with_redirect' => $array['with_redirect'] ? 1 : 0,
+                'orderby'       => $db->field("SELECT MAX(orderby) FROM payment_methods") + 10
+            ];
+
+            $db->array2insert('payment_methods', $to_insert);
+        }
+
         func_delete_directory(SITE_ROOT . '/var/tmp/install_module');
         exit('<br /><b>Congratulations. The module has been successfully installed.</b><br /><hr /><br /><a href="'.$current_location.'/admin/modules">Go to modules</a>');
     }

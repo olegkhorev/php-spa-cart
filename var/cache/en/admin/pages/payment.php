@@ -23,6 +23,11 @@
 </tr>
 </thead>
 <?php  foreach ($payment_methods as $m) {
+      if ($m['module']) {
+            echo $m['module_template'];
+            continue;
+      }
+
     echo '
 <tr>
   <td class="td-align-center"><label>Payment method</label><input type="text" name="data[' .

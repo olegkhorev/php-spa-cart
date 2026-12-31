@@ -47,14 +47,22 @@
 ); ?></div>
 <div class="clear"></div>
 {if $order['transaction_id']}
+<br />
 {lng[Transaction]} #: {$order['transaction_id']}
 <br />
+{/if}
 {if $order['payment_indent']}
+<br />
 Payment Indent: {$order['payment_indent']}
 <br />
 {/if}
+
+{if $order['payment_data']}
+<br />
+Payment data: {$order['payment_data']}
 <br />
 {/if}
+
  </td>
 </tr>
 </table>

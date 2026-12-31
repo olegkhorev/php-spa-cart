@@ -22,9 +22,9 @@ echo '-'.round($percent).'%';
 </span>
 {/if}
 
-<a class="save2wl" onclick="javascript: return {if $login}add_wishlist({$v['productid']});{else}login_popup('W');{/if}" href="javascript: void(0);"><svg><use xlink:href="/images/sprite.svg#favorite"></use></svg></a>
+<span class="save2wl" onclick="javascript: return {if $login}add_wishlist({$v['productid']});{else}login_popup('W');{/if}"><svg><use xlink:href="/images/sprite.svg#favorite"></use></svg></span>
 
-<a class="ajax_link"{*{if $device != 'mobile'} title="Move product to cart to add it"{/if}*} href="{$current_location}/{if $v['cleanurl']}{$v['cleanurl']}.html{else}product/{$v['productid']}{/if}">
+<a class="ajax_link"{*{if $device != 'mobile'} title="Move product to cart to add it"{/if}*} href="{$current_location}/{if $v['cleanurl']}{$v['cleanurl']}.html{else}product/{$v['productid']}{/if}" aria-label="{lng[View product]}">
 {if $v['photo']}
 {product_image image=`$v['photo']` class=`"product-image"` id=`"pid-".$v["productid"]` new_width=234 new_height=200 center=1}
 {/if}

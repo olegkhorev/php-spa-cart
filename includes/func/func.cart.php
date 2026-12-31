@@ -148,7 +148,7 @@ function func_normilze_cart($cart)
 
 function func_cart_calculations($userinfo)
 {
-    global $db, $cart, $config, $_SESSION, $userinfo;
+    global $db, $cart, $config, $_SESSION, $userinfo, $template;
 
     $return = array();
     $customer_zone = 0;
@@ -376,6 +376,15 @@ function func_cart_calculations($userinfo)
     }
 
     $payment_methods = $db->all("SELECT * FROM payment_methods WHERE enabled=1 ORDER BY orderby");
+	foreach ($payment_methods as $k=>$v) {
+        if ($v['moduleid']) {
+            $payment_methods[$k]['module'] = $module = $db->row("SELECT * FROM modules WHERE moduleid='".$v['moduleid']."'");
+            $template['payment_method'] = $v;
+            $template['payment_module'] = $module;
+            $payment_methods[$k]['module_template'] = get_template_contents('modules/' . $module['author'] . '/' . $module['module'] . '/payment_form.php');
+        }
+	}
+
     $return['payment_methods'] = $payment_methods;
 
     $cart['paymentid'] = $payment_methods[0]['paymentid'];

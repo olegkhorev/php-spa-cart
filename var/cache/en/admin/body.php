@@ -239,7 +239,9 @@ CKEDITOR.disableAutoInline = true;
 					</a>
 <div>
 <?php foreach ($modules as $v) {?>
+<?php if (!$v['payment']) {?>
 <a href="/admin/module_manage/<?php echo $v['code'];?>"><?php echo $v['module'];?></a>
+<?php } ?>
 <?php } ?>
 <?php if (in_array('modules', $allow_pages_ids) || $root_admin) {?>
 <a href="/admin/modules">Modules</a>

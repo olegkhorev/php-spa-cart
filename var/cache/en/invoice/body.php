@@ -35,7 +35,7 @@ There was an error processing your order. Please, try checkout again.
 <tr>
  <td class="invoice-table-td-1" style="vertical-align: top; width: 50%;">
 <h2 style="margin: 0; padding: 10px 0; text-align: center;">Order #<?php echo $order['orderid'];?> (<?php echo $order_statuses[$order['status']];?>)</h2>
-<?php if ($order['status'] == '1' && $order['paymentid'] == '8') {?>
+<?php if ($order['status'] == '1' && strstr(strtolower($order['payment_method']), 'paypal')) {?>
 <i>PayPal delivers the Paid status with delay</i>
 <br /><br />
 <?php } ?>

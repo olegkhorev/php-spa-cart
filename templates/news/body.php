@@ -30,7 +30,7 @@
 {php $url = $current_location.'/news/'.($b['cleanurl'] ? $b['cleanurl'].'.html' : $b['newsid']);}
 <div class="news-item">
 {if $b['imageid']}
-<a class="ajax_link news_image" href="{$url}">
+<a class="ajax_link news_image" href="{$url}" aria-label="{lng[View news]}">
 {news_image image=`$b` new_width=250 new_height=200}
 </a>
 {/if}

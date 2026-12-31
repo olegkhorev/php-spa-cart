@@ -12,7 +12,7 @@
 {if $config['Visual']['visual_language'] == 'Y' && $languages}
 <div class="language_select mobile_languages_select">
 {lng[Language]}:
-<select>
+<select aria-label="{lng[Language]}">
 {foreach $languages as $c}
 <option value="{$c['id']}"{if $current_language['id'] == $c['id'] || (!$current_language['id'] && $c['main'])} selected{/if}>{$c['name']}</option>
 {/foreach}
@@ -23,7 +23,7 @@
 {if $config['Visual']['visual_currency'] == 'Y' && $currencies}
 <div class="currency_select mobile_currency_select">
 {lng[Currency]}:
-<select>
+<select aria-label="{lng[Currency]}">
 {foreach $currencies as $c}
 <option value="{$c['id']}"{if $current_currency['id'] == $c['id'] || (!$current_currency['id'] && $c['main'])} selected{/if}>{$c['code']}</option>
 {/foreach}

@@ -69,8 +69,10 @@
 }
 .res-item:hover,
 .res-sub-item:hover {
+/*
   border: 1px solid #fff;
   box-shadow: 0 1px 2px rgba(0,0,0,.1) !important;
+*/
 }
 .res-item:hover {
   border: 1px solid #fff !important;
@@ -83,7 +85,9 @@
 .res-item:hover .res-zoom {
   display: block;
   border: 1px solid #fff;
+/*
   box-shadow: 0 1px 2px rgba(0,0,0,.1) !important;
+*/
   -webkit-animation: fadein 0.2s;
   -moz-animation: fadein 0.2s;
   -ms-animation: fadein 0.2s;
@@ -955,6 +959,19 @@
   }
 }
 @media only screen and (max-width: 850px) {
+  #subcategories {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  #subcategories > div {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+  }
+  .subheader_break {
+    display: none;
+  }
   .scrolled #head {
 /*
     height: 85px;
@@ -1093,6 +1110,12 @@
   }
   .responsive-columns .res-item img {
     max-width: 80%;
+  }
+}
+@media only screen and (max-width: 800px) {
+  #subcategories {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
 }
 @media only screen and (max-width: 750px) {
@@ -1273,6 +1296,7 @@
 	}
 	#body-cart .image img {
 		margin: 0 10px;
+    margin-bottom: 10px;
 	}
 	.cart-mobile-title-line {
 		width: 100%;
@@ -1521,6 +1545,31 @@
   .instant-search table * {
     font-size: 14px !important;
   }
+  .res-sub-item .res-name {
+    width: 200px;
+    left: 10px;
+  }
+  #subcategories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+  #subcategories > div {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+  }
+  #subcategories > div:nth-child(2n) {
+    margin-right: 0;
+  }
+  .res-sub-item .photo {
+    height: 150px;
+  }
+  .res-sub-item .photo img {
+    height: 100%;
+  }
 }
 @media only screen and (max-width: 450px) {
   .visible-mobile {
@@ -1551,10 +1600,13 @@
     margin-bottom: 0px;
   }
   .res-sub-item .photo {
-    height: 100px;
+    height: 100%;
   }
   .res-sub-item .photo img {
     max-height: 100%;
+  }
+  .res-sub-item .res-name {
+    left: 0;
   }
   .res-sub-item {
     max-width: 35%;
@@ -1574,17 +1626,6 @@
     width: 280px;
     margin: 20px auto !important;
     float: none;
-  }
-  #subcategories {
-    margin: 0 auto;
-    width: 310px;
-  }
-  #subcategories > div {
-    width: 120px;
-    max-width: 120px;
-  }
-  #subcategories > div:nth-child(2n) {
-    margin-right: 0;
   }
   #subscribe {
     width: 320px;

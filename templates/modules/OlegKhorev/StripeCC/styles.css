@@ -1,0 +1,11 @@
+#cc-info-stripe table {
+    width: 100%;
+    margin: 10px 0 0 0;
+}
+#cc-info-stripe table td {
+    padding: 0 15px;
+}
+#cc-info-stripe table div {
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 10px;
+}

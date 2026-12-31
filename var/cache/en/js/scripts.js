@@ -85,6 +85,7 @@ $(document).on("keyup", function (e) {
     body_id = $("body").attr("id");
     on_scroll_header();
     mobile_design = $("body").data("mobile");
+    functionsOnReadyQueue.forEach(fn => fn());
     $("#subsform").on("submit", function () {
       var r = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
       if ($("#sub-email").val() && r.test($("#sub-email").val())) {
@@ -136,7 +137,7 @@ $(document).on("keyup", function (e) {
 
     if (is_ajax_page) ajax_clicks();
 
-    $(".currency_select a").on("click", function () {
+    $(".currency_select span").on("click", function () {
       aload();
       $.ajax({
         url: "/set_currency/" + $(this).data("id"),
@@ -147,7 +148,7 @@ $(document).on("keyup", function (e) {
       return false;
     });
 
-    $(".language_select a").on("click", function () {
+    $(".language_select span").on("click", function () {
       aload();
       $.ajax({
         url: "/set_language/" + $(this).data("id"),

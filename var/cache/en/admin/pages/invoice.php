@@ -47,14 +47,22 @@
 ); ?></div>
 <div class="clear"></div>
 <?php if ($order['transaction_id']) {?>
+<br />
 Transaction #: <?php echo $order['transaction_id'];?>
 <br />
+<?php } ?>
 <?php if ($order['payment_indent']) {?>
+<br />
 Payment Indent: <?php echo $order['payment_indent'];?>
 <br />
 <?php } ?>
+
+<?php if ($order['payment_data']) {?>
+<br />
+Payment data: <?php echo $order['payment_data'];?>
 <br />
 <?php } ?>
+
  </td>
 </tr>
 </table>

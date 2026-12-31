@@ -12,7 +12,7 @@
 <?php if ($config['Visual']['visual_language'] == 'Y' && $languages) {?>
 <div class="language_select mobile_languages_select">
 Language:
-<select>
+<select aria-label="Language">
 <?php foreach ($languages as $c) {?>
 <option value="<?php echo $c['id'];?>"<?php if ($current_language['id'] == $c['id'] || (!$current_language['id'] && $c['main'])) {?> selected<?php } ?>><?php echo $c['name'];?></option>
 <?php } ?>
@@ -23,7 +23,7 @@ Language:
 <?php if ($config['Visual']['visual_currency'] == 'Y' && $currencies) {?>
 <div class="currency_select mobile_currency_select">
 Currency:
-<select>
+<select aria-label="Currency">
 <?php foreach ($currencies as $c) {?>
 <option value="<?php echo $c['id'];?>"<?php if ($current_currency['id'] == $c['id'] || (!$current_currency['id'] && $c['main'])) {?> selected<?php } ?>><?php echo $c['code'];?></option>
 <?php } ?>

@@ -18,7 +18,7 @@
 <?php } ?>
 <ul>
 <?php foreach ($languages as $c) {?>
-<li><a href="javascript: void(0);" data-id="<?php echo $c['id'];?>"><img src="/images/flags/<?php echo $c['code'];?>.png" alt="" /> <?php echo $c['name'];?></a></li>
+<li><span data-id="<?php echo $c['id'];?>"><img src="/images/flags/<?php echo $c['code'];?>.png" alt="" /> <?php echo $c['name'];?></span></li>
 <?php } ?>
 </ul>
 </div>
@@ -30,7 +30,7 @@
 <div><?php foreach ($currencies as $c) {?><?php if ($current_currency['id'] == $c['id'] || (!$current_currency['id'] && $c['main'])) {?><?php echo $c['code'];?><?php } ?><?php } ?>
 <ul>
 <?php foreach ($currencies as $c) {?>
-<li><a href="javascript: void(0);" data-id="<?php echo $c['id'];?>"><?php echo $c['code'];?></a></li>
+<li><span data-id="<?php echo $c['id'];?>"><?php echo $c['code'];?></span></li>
 <?php } ?>
 </ul>
 </div>
@@ -56,6 +56,7 @@
 <a class="parent-link no-ajax" href="/page/about.html">Modules</a>
 <ul>
  <li><a class="ajax_link" href="<?php echo $current_location;?>/module/sample_page/sample_page">Custom module</a></li>
+ <li><a class="no-ajax" href="<?php echo $current_location;?>/module/force_theme/simple_cart_theme">Simple design theme</a></li>
  <li><a class="no-ajax" href="<?php echo $current_location;?>/module/force_theme/sample_theme">Custom theme</a></li>
  <li><a class="no-ajax" href="<?php echo $current_location;?>/module/force_theme/christmas_theme">Christmas theme</a></li>
  <li><a class="no-ajax" href="<?php echo $current_location;?>/module/force_theme/default">Default theme</a></li>
@@ -79,9 +80,9 @@
 
 <div class="header desktop_head">
 <?php if ($bot || (stripos($_SERVER['HTTP_USER_AGENT'], 'Safari') !== false && !preg_match('/Chrome|Chromium|Edg|OPR|Android/i', $_SERVER['HTTP_USER_AGENT']))) {?>
-<a href="/" class="logo-link"><img src="/images/logo_bot.svg" alt="" /></a>
+<a href="/" class="logo-link" aria-label="Logo"><img src="/images/logo_bot.svg" alt="" /></a>
 <?php } else  { ?>
-<a href="/" class="logo-link"><svg><use xlink:href="/images/logo.svg"></use></svg></a>
+<a href="/" class="logo-link" aria-label="Logo"><svg><use xlink:href="/images/logo.svg"></use></svg></a>
 <?php } ?>
 <div class="menu-container">
 <ul id="menu">
@@ -114,7 +115,7 @@
 </ul>
 <?php } ?>
   </li>
-  <li class="search-dd"><button><svg><use xlink:href="/images/sprite.svg#search"></use></svg></button>
+  <li class="search-dd"><button aria-label="Search"><svg><use xlink:href="/images/sprite.svg#search"></use></svg></button>
   </li>
 </ul>
 </div>
@@ -177,12 +178,12 @@
 <div class="navigation-toggle"><div class="toggle-box"><div class="toggle-inner"></div></div></div>
 
 
-<a href="/" class="logo-link"><img src="/images/logo_new.png" alt="" /></a>
+<a href="/" class="logo-link" aria-label="Logo"><img src="/images/logo_new.png" alt="" /></a>
 
 <form method="POST" action="/search" class="searchform searchform_mobile">
 <div class="search">
 <input type="text" name="substring" value="<?php if ($substring) {?><?php echo escape($substring, 2);; ?><?php } ?>" placeholder="Search" autocomplete="off" />
-<button type="submit"><svg><use xlink:href="/images/sprite.svg#search"></use></svg></button>
+<button type="submit" aria-label="Search"><svg><use xlink:href="/images/sprite.svg#search"></use></svg></button>
 </div>
 </form>
 

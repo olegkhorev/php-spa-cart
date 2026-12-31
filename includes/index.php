@@ -58,7 +58,6 @@ if ($get['0'] == 'set_language') {
 	exit;
 }
 
-
 $template['bread_crumbs'][] = array('/', lng('Homepage'));
 
 if (!$_SESSION['countries']) {
@@ -182,6 +181,9 @@ if ($get['0'] == 'home' && lng('Homepage meta title')) {
 $template['page_title'] = $page_title;
 $template['bread_crumbs_html'] = get_template_contents('bread_crumbs.php');
 
+if (DEMO)
+	include SITE_ROOT . '/includes/demo_settings.php';
+
 if ($get['0'] == 'admin') {
 	if ($https_domain == 'demo.spa-cart.com') {
         redirect('https://demoadmin.spa-cart.com/admin', 1);
@@ -251,7 +253,16 @@ if ($device == 'mobile') {
 if ($get['0'] == 'admin')
 	$main = get_template_contents('admin/body.php');
 else {
-	$template['stripe_pkey'] = $db->field("SELECT param2 FROM payment_methods WHERE paymentid=7");
+	# Process payment methods
+	$payment_methods = $db->all("SELECT * FROM payment_methods WHERE enabled='1' AND moduleid<>'0'");
+	foreach ($payment_methods as $k=>$v) {
+		$payment_methods[$k]['module'] = $module = $db->row("SELECT * FROM modules WHERE moduleid='".$v['moduleid']."'");
+		$template['payment_method'] = $v;
+		$template['payment_module'] = $module;
+		$payment_methods[$k]['module_template'] = get_template_contents('modules/' . $module['author'] . '/' . $module['module'] . '/payment_include.php');
+	}
+
+	$template['payment_methods_customer'] = $payment_methods;
 	$main = get_template_contents('body.php');
 }
 

@@ -138,6 +138,12 @@ foreach ($tmp as $v) {
     }
 }
 
+if (DEMO) {
+    if ($_SESSION['demo_settings']) {
+        $config['Visual'] = $_SESSION['demo_settings'];
+    }
+}
+
 if ($get['0'] != 'admin' && $_SESSION['current_currency']) {
     $config['General']['currency_symbol'] = $_SESSION['current_currency']['symbol'];
 }

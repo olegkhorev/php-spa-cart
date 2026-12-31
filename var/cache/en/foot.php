@@ -44,5 +44,5 @@
 <div class="clear"></div>
 <hr />
  <img src="/images/payment_methods.png" class="foot-pm" alt="Payment methods" />
-<span class="copyright">&copy; <?php if ($config['Company']['start_year'] && $config['Company']['start_year'] != date('Y')) {?><?php echo $config['Company']['start_year'];?> - <?php } ?><?php echo date('Y');; ?>. Developed by <a href="https://spa-cart.com/" class="no-ajax" target="_blank">Oleg Khorev</a></span>
+<span class="copyright">&copy; <?php if ($config['Company']['start_year'] && $config['Company']['start_year'] != date('Y')) {?><?php echo $config['Company']['start_year'];?> - <?php } ?><?php echo date('Y');; ?>. Powered by SPA-Cart E-Commerce CMS.</span>
 </div>

@@ -66,7 +66,8 @@ var current_area = 'C',
  parentid = '<?php echo $parentid;?>',
  pageid = '<?php echo $brand['brandid'];?>',
  current_location = '<?php echo $current_location;?>',
- stripe_key = '<?php echo $stripe_pkey;?>',
+ functionsOnReadyQueue = [],
+ payment_modules = [],
  ajax_delimiter = '<?php echo $ajax_delimiter;?>',
  currency_symbol = '<?php echo $config['General']['currency_symbol'];?>',
  weight_symbol = '<?php echo $config['General']['weight_symbol'];?>',
@@ -133,6 +134,9 @@ $(function() {
 </script>
 <script type="text/javascript" src="<?php echo $current_protocol;?>://platform.twitter.com/widgets.js"></script>
 <?php */ ?>
+<?php foreach ($payment_methods_customer as $v) {?>
+<?php if ($v['module_template']) {?><?php echo $v['module_template'];?><?php } ?>
+<?php } ?>
 
   <script src="https://js.braintreegateway.com/web/3.54.2/js/client.min.js"></script>
   <script src='https://js.braintreegateway.com/web/3.54.2/js/three-d-secure.js'></script>
@@ -161,7 +165,7 @@ $iphone_class = preg_match('/iPhone|iPod|iPad/i', $ua) ? ' iphone' : '';
 <?php } ?>
 
 <div class="ajax_container">
-<?php get_template_contents("ajax_container.php", false, true); include SITE_ROOT."/var/cache/en/ajax_container.php";?>
+<?php get_template_contents("themes/OlegKhorev/ChristmasTheme/ajax_container.php", false, true); include SITE_ROOT."/var/cache/en/themes/OlegKhorev/ChristmasTheme/ajax_container.php";?>
 </div>
 
 <div class="loading">

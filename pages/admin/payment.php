@@ -41,6 +41,14 @@ $template['head_title'] = lng('Payment methods').' :: '.$template['head_title'];
 $template['location'] .= ' &gt; '.lng('Payment methods');
 
 $payment_methods = $db->all("SELECT * FROM payment_methods ORDER BY enabled DESC, orderby");
+foreach ($payment_methods as $k=>$v) {
+    if ($v['moduleid']) {
+        $payment_methods[$k]['module'] = $module = $db->row("SELECT * FROM modules WHERE moduleid='".$v['moduleid']."'");
+        $template['payment_method'] = $v;
+        $payment_methods[$k]['module_template'] = get_template_contents('modules/' . $module['author'] . '/' . $module['module'] . '/payment_settings.php');
+    }
+}
+
 $template['payment_methods'] = $payment_methods;
 
 $template['page'] = get_template_contents('admin/pages/payment.php');

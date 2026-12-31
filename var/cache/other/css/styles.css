@@ -252,7 +252,9 @@ button, input[type=button], input[type=submit] {
   	box-shadow: 0 1px 2px rgba(0,0,0,.1);
 }
 .content-pr .res-item button {
+/*
 	box-shadow: 0 1px 2px rgba(0,0,0,.1);
+*/
 	border: 1px solid #fff !important;
 }
 .res-item button {
@@ -542,9 +544,9 @@ body.scrolled div#head:before {
 	z-index: 111;
 	background: #fff;
 	height: 80px;
--webkit-box-shadow: 0 1px 2px rgba(0,0,0,.1);
--moz-box-shadow:    0 1px 2px rgba(0,0,0,.1);
-box-shadow:         0 1px 2px rgba(0,0,0,.1);
+/*
+	box-shadow: 0 1px 2px rgba(0,0,0,.1);
+*/
 	transition: all 0.2s ease;
     backdrop-filter: saturate(180%) blur(20px);
     background: rgba(255, 255, 255, 0.77) !important;
@@ -1864,7 +1866,8 @@ box-shadow:         0px 0px 10px 0px rgba(50, 50, 50, 0.15);
 	padding: 0;
 	margin: 0;
 }
-.language_select a, .currency_select a, .head-line-links div a {
+.language_select span, .currency_select span, .head-line-links div a {
+	cursor: pointer;
 	display: block;
 	padding: 5px 10px 5px 10px;
 	color: #fff;
@@ -1872,10 +1875,10 @@ box-shadow:         0px 0px 10px 0px rgba(50, 50, 50, 0.15);
 	text-decoration: none;
 	transform: background 0.5s;
 }
-.language_select a, .currency_select a {
+.language_select span, .currency_select span {
 	position: relative;
 }
-.language_select a:after, .currency_select a:after {
+.language_select span:after, .currency_select span:after {
 	content: '';
 	position: absolute;
 	left: 0;
@@ -1886,7 +1889,7 @@ box-shadow:         0px 0px 10px 0px rgba(50, 50, 50, 0.15);
 	opacity: 0;
 	transition: 0.25s;
 }
-.language_select a:hover:after, .currency_select a:hover:after {
+.language_select span:hover:after, .currency_select span:hover:after {
 	width: 100%;
 	opacity: 1;
 }
@@ -1916,7 +1919,7 @@ box-shadow:         0px 0px 10px 0px rgba(50, 50, 50, 0.15);
 }
 div#head:before {
     content: " ";
-    display: block;
+    display: none;
     width: 100%;
     height: 101px;
     position: absolute;
@@ -2213,7 +2216,7 @@ button:hover:after, .res-item button:hover:after, .add2cart-product:hover:after 
 	margin: 0 auto;
 	display: block;
 	padding: 8px 10px;
-	border: 1px solid var(--theme-color) !important;
+	border: 1px solid #fff !important;
 	background: transparent !important;
 	color: var(--theme-color);
     line-height: 36px;
@@ -2563,6 +2566,7 @@ div.print_div {
 }
 .boxes-homepage > div:after {
 	content: " ";
+	display: none;
 	border: 0px solid var(--theme-color);
 	position: absolute;
 	left: 0;

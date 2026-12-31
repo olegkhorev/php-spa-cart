@@ -67,8 +67,9 @@ var current_area = 'C',
  page = '<?php echo $get['0'];?>',
  parentid = '<?php echo $parentid;?>',
  pageid = '<?php echo $brand['brandid'];?>',
+ functionsOnReadyQueue = [],
+ payment_modules = [],
  current_location = '<?php echo $current_location;?>',
- stripe_key = '<?php echo $stripe_pkey;?>',
  ajax_delimiter = '<?php echo $ajax_delimiter;?>',
  currency_symbol = '<?php echo $config['General']['currency_symbol'];?>',
  weight_symbol = '<?php echo $config['General']['weight_symbol'];?>',
@@ -136,6 +137,9 @@ $(function() {
 <script type="text/javascript" src="<?php echo $current_protocol;?>://platform.twitter.com/widgets.js"></script>
 <?php */ ?>
 
+<?php foreach ($payment_methods_customer as $v) {?>
+<?php if ($v['module_template']) {?><?php echo $v['module_template'];?><?php } ?>
+<?php } ?>
   <script src="https://js.braintreegateway.com/web/3.54.2/js/client.min.js"></script>
   <script src='https://js.braintreegateway.com/web/3.54.2/js/three-d-secure.js'></script>
   <script src="https://js.braintreegateway.com/web/3.54.2/js/hosted-fields.min.js"></script>
@@ -162,9 +166,13 @@ $iphone_class = preg_match('/iPhone|iPod|iPad/i', $ua) ? ' iphone' : '';
 </div>
 <?php } ?>
 
-<div class="ajax_container">
+<?php if (DEMO) {?>
+<?php get_template_contents("common/demo_settings.php", false, true); include SITE_ROOT."/var/cache/en/common/demo_settings.php";?>
+<?php } ?>
+
+<main class="ajax_container">
 <?php get_template_contents("ajax_container.php", false, true); include SITE_ROOT."/var/cache/en/ajax_container.php";?>
-</div>
+</main>
 
 <div class="loading">
 <div class="cssload-container"><div class="cssload-speeding-wheel"></div></div>
@@ -178,7 +186,7 @@ $iphone_class = preg_match('/iPhone|iPod|iPad/i', $ua) ? ' iphone' : '';
 <div id="subscribe">
 <svg><use xlink:href="/images/sprite_2.svg#letter"></use></svg>
 <input placeholder="Subscribe to our newsletter" type="text" id="sub-email" name="email" />
-<button><svg><use xlink:href="/images/sprite_2.svg#subscribe"></use></svg></button>
+<button aria-label="Subscribe"><svg><use xlink:href="/images/sprite_2.svg#subscribe"></use></svg></button>
 </div>
 </form>
 </div>

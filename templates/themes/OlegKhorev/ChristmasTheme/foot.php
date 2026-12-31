@@ -57,7 +57,7 @@
             </div>
 
             <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
-                <p>© {php echo date('Y');} Christmas. All rights reserved.</p>
+                <p>© {php echo date('Y');} SPA-Cart. All rights reserved.</p>
                 <div class="flex gap-6">
                     <a href="javascript: void(0);" class="hover:text-white transition-colors">Privacy Policy</a>
                     <a href="javascript: void(0);" class="hover:text-white transition-colors">Terms of Service</a>

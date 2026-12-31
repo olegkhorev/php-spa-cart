@@ -35,7 +35,7 @@
 <tr>
  <td class="invoice-table-td-1" style="vertical-align: top; width: 50%;">
 <h2 style="margin: 0; padding: 10px 0; text-align: center;">{lng[Order]} #{$order['orderid']} ({$order_statuses[$order['status']]})</h2>
-{if $order['status'] == '1' && $order['paymentid'] == '8'}
+{if $order['status'] == '1' && strstr(strtolower($order['payment_method']), 'paypal')}
 <i>{lng[PayPal delivers the Paid status with delay]}</i>
 <br /><br />
 {/if}

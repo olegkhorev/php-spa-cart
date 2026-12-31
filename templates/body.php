@@ -67,8 +67,9 @@ var current_area = 'C',
  page = '{$get['0']}',
  parentid = '{$parentid}',
  pageid = '{$brand['brandid']}',
+ functionsOnReadyQueue = [],
+ payment_modules = [],
  current_location = '{$current_location}',
- stripe_key = '{$stripe_pkey}',
  ajax_delimiter = '{$ajax_delimiter}',
  currency_symbol = '{$config['General']['currency_symbol']}',
  weight_symbol = '{$config['General']['weight_symbol']}',
@@ -136,6 +137,9 @@ $(function() {
 <script type="text/javascript" src="{$current_protocol}://platform.twitter.com/widgets.js"></script>
 *}
 
+{foreach $payment_methods_customer as $v}
+{if $v['module_template']}{$v['module_template']}{/if}
+{/foreach}
   <script src="https://js.braintreegateway.com/web/3.54.2/js/client.min.js"></script>
   <script src='https://js.braintreegateway.com/web/3.54.2/js/three-d-secure.js'></script>
   <script src="https://js.braintreegateway.com/web/3.54.2/js/hosted-fields.min.js"></script>
@@ -162,9 +166,13 @@ $iphone_class = preg_match('/iPhone|iPod|iPad/i', $ua) ? ' iphone' : '';
 </div>
 {/if}
 
-<div class="ajax_container">
+{if DEMO}
+{include="common/demo_settings.php"}
+{/if}
+
+<main class="ajax_container">
 {include="ajax_container.php"}
-</div>
+</main>
 
 <div class="loading">
 <div class="cssload-container"><div class="cssload-speeding-wheel"></div></div>
@@ -178,7 +186,7 @@ $iphone_class = preg_match('/iPhone|iPod|iPad/i', $ua) ? ' iphone' : '';
 <div id="subscribe">
 <svg><use xlink:href="/images/sprite_2.svg#letter"></use></svg>
 <input placeholder="{lng[Subscribe to our newsletter]}" type="text" id="sub-email" name="email" />
-<button><svg><use xlink:href="/images/sprite_2.svg#subscribe"></use></svg></button>
+<button aria-label="{lng[Subscribe]}"><svg><use xlink:href="/images/sprite_2.svg#subscribe"></use></svg></button>
 </div>
 </form>
 </div>

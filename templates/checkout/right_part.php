@@ -7,8 +7,7 @@
 * https://github.com/olegkhorev/php-spa-cart
 */
 ?>
-<form id="checkoutform" method="POST" data-stripeid="{$stripe_id}">
-<input type="hidden" name="stripe_token" id="stripe_token" />
+<form id="checkoutform" method="POST">
 <input type="hidden" name="order_total" id="order_total" value="<?php echo price_format(
     $cart["total"],
 ); ?>" />
@@ -53,28 +52,14 @@ Free
 {/foreach}
 </select>
 {/if}
-{if $client_token}
-  <div id="cc-info" class="display-none">
-    <input hidden name="payment_method_nonce" id="payment-method-nonce">
-<table>
-<tr>
- <td colspan="2">
-    <label>{lng[Credit Card #]}</label>
-    <div class="height-50p" id="card_number"></div>
-    <div id="card-image"></div>
- </td>
-</tr>
-<tr>
- <td><label>{lng[Expiration]}</label>
-      <div class="cc-input" id="ex_date"></div>
- </td>
- <td><label>{lng[CVV]}</label>
-      <div class="cc-input" id="cv_code"></div>
- </td>
-</tr>
-</table>
+
+{foreach $payment_methods as $k=>$v}
+{if $v['module_template']}
+<div class="payment-method-template payment-method-{$v['paymentid']}{if $k} hidden{/if}"">
+{$v['module_template']}
 </div>
 {/if}
+{/foreach}
 
 <div class="group">
  <textarea class="width-95p" cols="30" rows="4" name="notes"></textarea>
@@ -139,119 +124,3 @@ Free
 {/if}
 </form>
 
-{if $client_token}
-<script>
-var form = document.querySelector('#checkoutform');
-var submit = document.querySelector('#card-submit');
-var client_token = "{$client_token}",
-	threeDSecure = '';
-
-braintree.client.create({
-  authorization: client_token
-}, function (err, clientInstance) {
-  if (err) {
-    console.error(err);
-    return;
-  }
-
-
-  braintree.hostedFields.create({
-    client: clientInstance,
-    styles: {
-      'input': {
-        'color': '#999',
-        'font-size': '16px',
-        'transition': 'color 0.1s',
-        'line-height': '3'
-      },
-      'input.invalid': {
-        'color': '#E53A40'
-      },
-      '::-webkit-input-placeholder': {
-        'color': 'rgba(0,0,0,0.6)'
-      },
-      ':-moz-placeholder': {
-        'color': 'rgba(0,0,0,0.6)'
-      },
-      '::-moz-placeholder': {
-        'color': 'rgba(0,0,0,0.6)'
-      },
-      ':-ms-input-placeholder': {
-        'color': 'rgba(0,0,0,0.6)'
-      }
-
-    },
-    fields: {
-      number: {
-        selector: '#card_number',
-        placeholder: '1111 1111 1111 1111'
-      },
-      cvv: {
-        selector: '#cv_code',
-        placeholder: '123'
-      },
-      expirationDate: {
-        selector: '#ex_date',
-        placeholder: '10 / 2022'
-      }
-    }
-  }, function (err, hostedFieldsInstance) {
-    if (err) {
-      console.error(err);
-      return;
-    }
-
-    hostedFieldsInstance.on('validityChange', function (event) {
-      var formValid = Object.keys(event.fields).every(function (key) {
-        return event.fields[key].isValid;
-      });
-
-      if (formValid) {
-        $('#button-pay').addClass('show-button');
-      } else {
-        $('#button-pay').removeClass('show-button');
-      }
-    });
-
-    hostedFieldsInstance.on('empty', function (event) {
-      $('header').removeClass('header-slide');
-      $('#card-image').removeClass();
-      $(form).removeClass();
-    });
-
-    hostedFieldsInstance.on('cardTypeChange', function (event) {
-      if (event.cards.length === 1) {
-        $(form).removeClass().addClass(event.cards[0].type);
-        $('#card-image').removeClass().addClass(event.cards[0].type);
-        $('header').addClass('header-slide');
-
-        if (event.cards[0].code.size === 4) {
-          hostedFieldsInstance.setAttribute({
-            field: 'cvv',
-            attribute: 'placeholder',
-            value: '1234'
-          });
-        }
-      } else {
-        hostedFieldsInstance.setAttribute({
-          field: 'cvv',
-          attribute: 'placeholder',
-          value: '123'
-        });
-      }
-    });
-
-	hostedFieldsInstance_obj = hostedFieldsInstance;
-{*
-    braintree.threeDSecure.create({
-      authorization: client_token,
-      version: 2
-	}, function (createError, threeDSecure_obj) {
-		threeDSecure = threeDSecure_obj;
-
-    });
-*}
-  });
-});
-</script>
-{/if}

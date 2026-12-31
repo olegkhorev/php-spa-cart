@@ -22,9 +22,9 @@ echo '-'.round($percent).'%';
 </span>
 <?php } ?>
 
-<a class="save2wl" onclick="javascript: return <?php if ($login) {?>add_wishlist(<?php echo $v['productid'];?>);<?php } else  { ?>login_popup('W');<?php } ?>" href="javascript: void(0);"><svg><use xlink:href="/images/sprite.svg#favorite"></use></svg></a>
+<span class="save2wl" onclick="javascript: return <?php if ($login) {?>add_wishlist(<?php echo $v['productid'];?>);<?php } else  { ?>login_popup('W');<?php } ?>"><svg><use xlink:href="/images/sprite.svg#favorite"></use></svg></span>
 
-<a class="ajax_link"<?php /* ?><?php if ($device != 'mobile') {?> title="Move product to cart to add it"<?php } ?><?php */ ?> href="<?php echo $current_location;?>/<?php if ($v['cleanurl']) {?><?php echo $v['cleanurl'];?>.html<?php } else  { ?>product/<?php echo $v['productid'];?><?php } ?>">
+<a class="ajax_link"<?php /* ?><?php if ($device != 'mobile') {?> title="Move product to cart to add it"<?php } ?><?php */ ?> href="<?php echo $current_location;?>/<?php if ($v['cleanurl']) {?><?php echo $v['cleanurl'];?>.html<?php } else  { ?>product/<?php echo $v['productid'];?><?php } ?>" aria-label="View product">
 <?php if ($v['photo']) {?>
 <?php $image = $v['photo']; $image['class'] = "product-image"; $image['id'] = "pid-".$v["productid"]; $image['new_width'] = 234; $image['new_height'] = 200; $image['center'] = 1; include SITE_ROOT . "/includes/image.php"; ?>
 <?php } ?>

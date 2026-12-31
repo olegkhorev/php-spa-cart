@@ -42,6 +42,7 @@ var current_area = 'A',
 	page = '<?php echo $get["1"]; ?>',
 	pageid = '',
 	browser = <?php echo $browser; ?>,
+	functionsOnReadyQueue = [],
 	current_location = '<?php echo $current_location; ?>',
 	ajax_delimiter = '<?php echo $ajax_delimiter; ?>',
 	currency_symbol = '{$config['General']['currency_symbol']}',
@@ -239,7 +240,9 @@ CKEDITOR.disableAutoInline = true;
 					</a>
 <div>
 {foreach $modules as $v}
+{if !$v['payment']}
 <a href="/admin/module_manage/{$v['code']}">{$v['module']}</a>
+{/if}
 {/foreach}
 {if in_array('modules', $allow_pages_ids) || $root_admin}
 <a href="/admin/modules">{lng[Modules]}</a>

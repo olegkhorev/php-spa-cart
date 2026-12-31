@@ -1,0 +1,11 @@
+#braintree-payment-form table {
+    width: 100%;
+    margin: 10px 0 0 0;
+}
+#braintree-payment-form table td {
+    padding: 0 15px;
+}
+#braintree-payment-form table div {
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 10px;
+}

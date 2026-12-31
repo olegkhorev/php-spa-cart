@@ -18,7 +18,10 @@ body,
 }
 #head,
 .scrolled #head {
-  background: #333;
+  background: #fff;
+}
+.subheader {
+    background: #333;
 }
 .theme_color {
   display: none;
@@ -434,6 +437,12 @@ table#blog_bb_buttons button {
 }
 .blog svg {
     fill: #fff;
+}
+.demo_settings_popup {
+  background: #000 !important;
+}
+.demo_settings_icon svg {
+  stroke: #fff !important;
 }
 @media only screen and (max-width: 850px) {
   #head {

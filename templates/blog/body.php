@@ -109,7 +109,7 @@
 {php $url = $current_location.'/blog/'.($b['cleanurl'] ? $b['cleanurl'].'.html' : $b['blogid']);}
 <div class="image">
 {if $b['imageid']}
-<a href="{$url}" class="ajax_link">
+<a href="{$url}" class="ajax_link" aria-label="{lng[View post]}">
 {blog_image image=`$b` new_width=250 new_height=250}
 </a>
 {/if}

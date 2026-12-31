@@ -39,7 +39,7 @@
 {if $config['Visual']['visual_boxes_below_banner'] == 'Y'}
 <div class="boxes-homepage-line">
 <div class="boxes-homepage">
- <div><h2>{lng[Admin area]}</h2><p>Email: a@a.com<br />Password: 01230<br /><a href="https://demoadmin.spa-cart.com/admin" target="_blank">https://demoadmin.spa-cart.com/admin</a></p></div>
+ <div><h2>{lng[Admin area]}</h2><p>Email: a@a.com<br />Password: 01230<br /><a href="https://demoadmin.spa-cart.com/admin" target="_blank">Open Admin Area</a></p></div>
  <div><h2>{lng[Ajaxfied pages]}</h2><p>{lng[All pages are clean URLs, even in the admin area]}</p></div>
  <div><h2>{lng[Language labels]}</h2><p>{lng[Easy to Update and Translate. Translate mode for easy and quick translation.]}</p></div>
  <div><h2>{lng[Design versatility]}</h2><p>{lng[This is a framework. Any design can be applied]}</p></div>
@@ -280,7 +280,7 @@ if (lng("Site description")) {
 <div class="news-item">
 {php $url = $current_location.'/news/'.($b['cleanurl'] ? $b['cleanurl'].'.html' : $b['newsid']);}
 {if $b['imageid']}
-<a class="ajax_link" href="{$url}">
+<a class="ajax_link" href="{$url}" aria-label="{lng[View news]}">
 {news_image image=`$b` new_width=250 new_height=200}
 </a>
 {/if}
@@ -315,7 +315,7 @@ if (lng("Site description")) {
 <div class="news-item">
 {php $url = $current_location.'/blog/'.($last_blog['cleanurl'] ? $last_blog['cleanurl'].'.html' : $last_blog['blogid']);}
 {if $last_blog["imageid"]}
-<a class="ajax_link" href="{$url}">
+<a class="ajax_link" href="{$url}" aria-label="{lng[View post]}">
 {blog_image image=`$last_blog` new_width=250 new_height=200}
 </a>
 {/if}

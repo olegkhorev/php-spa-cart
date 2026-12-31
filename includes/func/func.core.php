@@ -90,8 +90,12 @@ function get_template_contents($filename, $force = false, $compile_only = false)
         $custom_theme = $db->row("SELECT * FROM modules WHERE enabled='1' AND template<>'' ORDER BY pos");
     }
 
+    $module_add = '';
     if ($custom_theme) {
         $theme_filename = 'themes/'.$custom_theme['author'].'/'.$custom_theme['module'].'/'.$filename;
+        if (!DEMO)
+            $module_add = 'themes/'.$custom_theme['author'].'/'.$custom_theme['module'].'/';
+
         if (file_exists(SITE_ROOT.'/templates/'.$theme_filename)) {
             $filename = $theme_filename;
         }
@@ -201,6 +205,10 @@ function get_template_contents($filename, $force = false, $compile_only = false)
         if (!empty($matches['1']['0'])) {
             foreach ($matches['0'] as $k => $v) {
                 get_template_contents($matches['1'][$k], true);
+                if ($module_add && file_exists(SITE_ROOT.'/templates/'.$module_add.$matches['1'][$k])) {
+                    $matches['1'][$k] = $module_add.$matches['1'][$k];
+                }
+
                 $content = str_replace($v, '<?php get_template_contents("'.$matches['1'][$k].'", false, true); include SITE_ROOT."/var/cache/'.$lng.'/'.$matches['1'][$k].'";?>', $content);
             }
         }

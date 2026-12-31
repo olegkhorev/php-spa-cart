@@ -11,40 +11,6 @@
 func_load('cart', 'product', 'order');
 
 require_once(SITE_ROOT."/bt/lib/autoload.php");
-$bt_params = $db->row("SELECT * FROM payment_methods WHERE paymentid=2 AND enabled='1'");
-if ($bt_params['param1'] && $bt_params['param2'] && $bt_params['param3']) {
-    if ($bt_params['live']) {
-        Braintree_Configuration::environment('production');
-    } else {
-        Braintree_Configuration::environment('sandbox');
-    }
-
-    Braintree_Configuration::merchantId($bt_params['param1']);
-    Braintree_Configuration::publicKey($bt_params['param2']);
-    Braintree_Configuration::privateKey($bt_params['param3']);
-    /*
-     * Uncomment for development
-     *
-        if (DEVELOPMENT) {
-            Braintree_Configuration::environment('development');
-        }
-    */
-
-    try {
-        $template['client_token'] = Braintree\ClientToken::generate();
-    } catch (Exception $e) {
-        try {
-            $template['client_token'] = Braintree\ClientToken::generate();
-        } catch (Exception $e) {
-            try {
-                $template['client_token'] = Braintree\ClientToken::generate();
-            } catch (Exception $e) {
-                $template['client_token'] = Braintree\ClientToken::generate();
-            }
-        }
-    }
-}
-
 if (isset($_GET['coupon'])) {
     if (empty($_GET['coupon'])) {
         exit('Please, enter coupon');
@@ -221,6 +187,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $calculations = func_cart_calculations($_SESSION['user']);
         }
 
+        $payment_data_key = '';
         $template['cart'] = $cart = $_SESSION['cart'] = $calculations['cart'];
 
         $checkout_reason = func_check_checkout();
@@ -233,56 +200,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             redirect('checkout');
         }
 
-        if ($paymentid == 2) {
-            $nonce = $_POST["payment_method_nonce"];
-            $result = Braintree\Transaction::sale([
-                'amount' => round($cart['total'], 2),
-                'paymentMethodNonce' => $nonce,
-                'options' => [
-                    'submitForSettlement' => true
-                ],
-                'shipping'	=> [
-                    'firstName'			=> mb_substr($firstname, 0, 32, 'utf-8'),
-                    'lastName'			=> mb_substr($lastname, 0, 32, 'utf-8'),
-                    'locality'			=> $city,
-                    'region'			=> $state,
-                    'countryName'		=> $country,
-                    'postalCode'		=> $zipcode,
-                    'streetAddress'		=> $address,
-                ],
-                'billing'	=> [
-                    'firstName'			=> mb_substr($b_firstname, 0, 32, 'utf-8'),
-                    'lastName'			=> mb_substr($b_lastname, 0, 32, 'utf-8'),
-                    'locality'			=> $b_city,
-                    'region'			=> $b_state,
-                    'countryName'		=> $b_country,
-                    'postalCode'		=> $b_zipcode,
-                    'streetAddress'		=> $b_address,
-                ],
-                'customer'	=> [
-                    'firstName'			=> mb_substr($b_firstname, 0, 32, 'utf-8'),
-                    'lastName'			=> mb_substr($b_lastname, 0, 32, 'utf-8'),
-                    'email'				=> $email,
-                    'phone'				=> $b_phone,
-                ],
-                'taxAmount'	=> round($cart['tax'], 2)
-            ]);
+        $payment_method = $db->row("SELECT * FROM payment_methods WHERE paymentid='".addslashes($paymentid)."' AND enabled='1'");
+        if (!$payment_method)
+            exit('PAYMENT_DISABLED');
 
-            if ($result->success) {
-                $stripe_processed = 1;
-                $transaction = $result->transaction;
-                $transaction_id = $transaction->id;
-            } else {
-                exit('StripeError');
-            }
+        if ($payment_method['moduleid']) {
+            $payment_module = $db->row("SELECT * FROM modules WHERE moduleid='".$payment_method['moduleid']."'");
+            $process_path = SITE_ROOT . '/modules/' . $payment_module['author'] . '/' . $payment_module['module'] . '/payment_process.php';
+            if (file_exists($process_path))
+                include $process_path;
         }
 
-        $stripe_key = md5(time().rand(0, 100000));
+        $payment_key = md5(time().rand(0, 100000));
         $insert = array(
             'token'			=> md5(time().rand(0, 1000000)),
             'transaction_id' => $transaction_id,
-            'stripe_key'	=> $stripe_key,
-            'stripe_session' => '',
+            'payment_key'	=> $payment_key,
+            'payment_data'  => $payment_data_key,
             'gift_card'		=> $cart['gift_card'],
             'gc_discount'	=> $cart['gc_discount'],
             'shippingid'	=> $cart['shippingid'],
@@ -320,10 +254,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         );
 
         if (empty($cart['total'])) {
-            $stripe_processed = 1;
+            $payment_processed = 1;
         }
 
-        if ($stripe_processed == 1) {
+        if ($payment_processed == 1) {
             $order_status = $insert['status'] = 2;
         }
 
@@ -362,71 +296,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $db->query("UPDATE products SET sales_stats='".$count."' WHERE productid='$v[productid]'");
         }
 
-        if ($stripe_processed == 1) {
+        if ($payment_processed == 1) {
             order_status($orderid, 2, true);
         }
 
-        if ($paymentid == 7) {
-            $stripe_skey = $db->field("SELECT param1 FROM payment_methods WHERE paymentid=7");
-            \Stripe\Stripe::setApiKey($stripe_skey);
-            $items = array();
-            $items[] = array(
-                'price_data' => [
-                    'currency' => strtolower($payment_currency),
-                    'product_data' => [
-                        'name' => 'Order #'.$orderid,
-                    ],
-                    'unit_amount' => (int) round($cart['total'] * 100),
-                ],
-                'quantity' => 1,
-             );
-
-            $session = \Stripe\Checkout\Session::create([
-                'mode' => 'payment',
-                'line_items' => $items,
-                'success_url' => $current_location.'/stripe/'.$orderid.'/'.$stripe_key,
-                'cancel_url' => $current_location.'/invoice/'.$orderid.'/cancelled',
-            ]);
-
-            $stripe_session = $session->id;
-            $db->query("UPDATE orders SET stripe_session='".addslashes($stripe_session)."' WHERE orderid='".$orderid."'");
-            $_SESSION['cart_saved'] = $_SESSION['cart'];
-            $_SESSION['cart'] = array();
-            func_remove_cart();
-            exit($stripe_session);
-        } elseif ($paymentid == 8) {
-            func_setcookie('remember_paypal_redirect_id', $orderid);
-            $payment_method = $db->row("SELECT * FROM payment_methods WHERE paymentid=8");
-            $paypal_email = $payment_method['param1'];
-            if ($payment_method['live']) {
-                $url = 'https://www.paypal.com/cgi-bin/webscr';
-            } else {
-                $url = 'https://www.sandbox.paypal.com/cgi-bin/webscr';
-            }
-            ?>
-<form action="<?php echo $url; ?>" method="post" name="paypalform" style="display: none;">
-    <input name="business" type="hidden" value="<?php echo $paypal_email; ?>">
-<!--  <input type="hidden" name="business" value="EMAIL">-->
-  <input type="text" name="amount" value="<?php echo price_format($cart['total']); ?>" />
-    <br>
-    <input name="currency_code" type="hidden" value="<?php echo strtoupper($payment_currency); ?>">
-    <input name="cancel_return" type="hidden" value="<?php echo $current_location; ?>/invoice/<?php echo $orderid; ?>/cancelled">
-    <input name="notify_url" type="hidden" value="<?php echo $current_location; ?>/paypal/<?php echo $orderid; ?>">
-    <input name="return" type="hidden" value="<?php echo $current_location; ?>/invoice/<?php echo $orderid; ?>/success">
-    <input name="cmd" type="hidden" value="_xclick">
-    <input name="item_name" type="hidden" value="Order payment">
-    <input type="hidden" name="no_shipping" value="1">
-    <input name="lc" type="hidden" value="EN">
-    <input name="rm" type="hidden" value="2">
-    <input name="bn" type="hidden" value="PP-BuyNowBF">
-    <input type="image" src="https://www.paypalobjects.com/en_US/CH/i/btn/btn_buynowCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!">
-    <img alt="" border="0" src="https://www.paypalobjects.com/fr_FR/i/scr/pixel.gif" width="1" height="1">
-    </form>
-<?php
-            $_SESSION['cart_saved'] = $_SESSION['cart'];
-            $_SESSION['cart'] = array();
-            func_remove_cart();
-            exit;
+        if ($payment_method['with_redirect']) {
+            include SITE_ROOT . '/modules/' . $payment_module['author'] . '/' . $payment_module['module'] . '/payment_redirect.php';
         }
 
         $template['total'] = $total;

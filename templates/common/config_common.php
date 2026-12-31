@@ -1,8 +1,10 @@
 <?php
 if ($v["type"] == "separator") {
-    echo '<tr><td colspan="2"><h3>' . $v["comment"] . "</h3></td></tr>";
+    echo '<tr><td colspan="2"><h3>' . $v["comment"] . "</h3></td></tr>
+    ";
 } else {
-    echo '<tr><td class="name">' .
+    echo '<tr>
+    <td class="name">' .
         $v["comment"] .
         '</td><td class="value">';
 
@@ -148,6 +150,7 @@ if ($v["type"] == "separator") {
             "/?shopkey=" .
             $v["value"] .
             "</a><br /><br />"
-        : "") . "</td></tr>";
+        : "") . "</td></tr>
+        ";
 }
 ?>
