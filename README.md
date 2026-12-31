@@ -235,7 +235,7 @@ https://llmstxtgenerate.com/
 
 -----
 
-### Dark theme
+### Night theme
 [![SPA-Cart dark theme](https://spa-cart.com/assets/showcase/custom_theme.jpg)](https://demo.spa-cart.com/module/force_theme/sample_theme)
 
 -----------
