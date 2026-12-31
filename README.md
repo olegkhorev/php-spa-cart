@@ -228,20 +228,19 @@ https://llmstxtgenerate.com/
 
 -----
 
-### Dark theme
-[![SPA-Cart dark theme](https://spa-cart.com/images/codecanyon/dark_theme.jpg)](https://demo.spa-cart.com/module/force_theme/sample_theme)
-
------
-
 ### Christmas theme
 *AI generated HTML*
 
 [![SPA-Cart Christmas theme](https://spa-cart.com/images/codecanyon/christmas_theme_new2.jpg)](https://demo.spa-cart.com/module/force_theme/christmas_theme)
+
+-----
+
+### Dark theme
+[![SPA-Cart dark theme](https://spa-cart.com/images/codecanyon/dark_theme.jpg)](https://demo.spa-cart.com/module/force_theme/sample_theme)
 
 -----------
 
 Right now, SPA-Cart is focused on being a highly stable, lightweight engine in its current form. I am doing some long-term R&D in the background regarding future extensibility, but my priority is keeping the core stable.
 
 *I recommend to check this article:*
-
 https://spa-cart.com/page/about_spa_cart.html
