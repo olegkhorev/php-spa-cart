@@ -109,7 +109,7 @@ Comment from <b><?php echo $v['name'] ? $v['name'] : $v['firstname'].' '.$v['las
 <?php $url = $current_location.'/blog/'.($b['cleanurl'] ? $b['cleanurl'].'.html' : $b['blogid']);; ?>
 <div class="image">
 <?php if ($b['imageid']) {?>
-<a href="<?php echo $url;?>" class="ajax_link">
+<a href="<?php echo $url;?>" class="ajax_link" aria-label="View post">
 <?php $image = $b; $image['new_width'] = 250; $image['new_height'] = 250; include SITE_ROOT . "/includes/blog_image.php"; ?>
 </a>
 <?php } ?>

@@ -165,7 +165,7 @@ $iphone_class = preg_match('/iPhone|iPod|iPad/i', $ua) ? ' iphone' : '';
 <?php } ?>
 
 <div class="ajax_container">
-<?php get_template_contents("themes/OlegKhorev/ChristmasTheme/ajax_container.php", false, true); include SITE_ROOT."/var/cache/en/themes/OlegKhorev/ChristmasTheme/ajax_container.php";?>
+<?php get_template_contents("ajax_container.php", false, true); include SITE_ROOT."/var/cache/en/ajax_container.php";?>
 </div>
 
 <div class="loading">

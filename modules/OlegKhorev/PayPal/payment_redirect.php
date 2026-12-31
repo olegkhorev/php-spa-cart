@@ -9,8 +9,6 @@
 ?>
 <?php
 func_setcookie('remember_paypal_redirect_id', $orderid);
-$payment_method = $db->row("SELECT * FROM payment_methods WHERE paymentid=8");
-$paypal_email = $payment_method['param1'];
 if ($payment_method['live']) {
     $url = 'https://www.paypal.com/cgi-bin/webscr';
 } else {
@@ -18,13 +16,13 @@ if ($payment_method['live']) {
 }
 ?>
 <form action="<?php echo $url; ?>" method="post" name="paypalform" style="display: none;">
-<input name="business" type="hidden" value="<?php echo $paypal_email; ?>">
+<input name="business" type="hidden" value="<?php echo $payment_method['param1']; ?>">
 <!--  <input type="hidden" name="business" value="EMAIL">-->
 <input type="text" name="amount" value="<?php echo price_format($cart['total']); ?>" />
 <br>
 <input name="currency_code" type="hidden" value="<?php echo strtoupper($payment_currency); ?>">
 <input name="cancel_return" type="hidden" value="<?php echo $current_location; ?>/invoice/<?php echo $orderid; ?>/cancelled">
-<input name="notify_url" type="hidden" value="<?php echo $current_location; ?>/payment_callback/<?php $payment_method['moduleid'] ?>'?orderid=' . $orderid . '&key=' . $payment_key">
+<input name="notify_url" type="hidden" value="<?php echo $current_location; ?>/payment_callback/<?php echo $payment_method['moduleid'] ?>'?orderid=<?php echo $orderid; ?>&key=<?php echo $payment_key; ?>">
 <input name="return" type="hidden" value="<?php echo $current_location; ?>/invoice/<?php echo $orderid; ?>/success">
 <input name="cmd" type="hidden" value="_xclick">
 <input name="item_name" type="hidden" value="Order payment">

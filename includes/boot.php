@@ -76,7 +76,9 @@ $db->query("SET sql_mode = '';");
 
 # Start session
 session_start([
-    'cookie_samesite' => 'Lax'
+    'cookie_samesite' => 'None',
+    'cookie_secure'   => true, // Required by browsers when SameSite=None
+    'cookie_httponly' => true
 ]);
 
 # Recovery var directory

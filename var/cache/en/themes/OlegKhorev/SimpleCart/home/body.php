@@ -64,7 +64,7 @@
   </div>
   <div class="carousel-wrapper">
     <div class="content-pr">
- <?php get_template_contents("themes/OlegKhorev/SimpleCart/common/products.php", false, true); include SITE_ROOT."/var/cache/en/themes/OlegKhorev/SimpleCart/common/products.php";?>
+ <?php get_template_contents("common/products.php", false, true); include SITE_ROOT."/var/cache/en/common/products.php";?>
      </div>
   </div>
 </div>

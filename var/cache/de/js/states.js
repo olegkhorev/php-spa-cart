@@ -16,7 +16,6 @@ function states_actions() {
   $("#country")
     .unbind("change")
     .change(function () {
-      console.log("Country changed");
       bc = false;
       if (states[$(this).val()]) {
         var s = states[$(this).val()]["states"],
@@ -79,7 +78,6 @@ function states_actions() {
   $("#b_country")
     .unbind("change")
     .change(function () {
-      console.log("Country changed");
       bc = false;
       if (states[$(this).val()]) {
         var s = states[$(this).val()]["states"],
@@ -123,7 +121,6 @@ function states_actions() {
   $("#country_checkout")
     .unbind("change")
     .change(function () {
-      console.log("Country changed");
       bc = false;
       if (states[$(this).val()]) {
         var s = states[$(this).val()]["states"],

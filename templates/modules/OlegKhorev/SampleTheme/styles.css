@@ -6,15 +6,15 @@
 * https://github.com/olegkhorev/php-spa-cart
 */
 :root {
-  --theme-color: #000 !important;
-  --theme-color-2: #000 !important;
+  --theme-color: #222529 !important;
+  --theme-color-2: #222529 !important;
 }
 body {
   color: #fff;
 }
 body,
 .page-container {
-  background: #000;
+  background: #222529;
 }
 #head,
 .scrolled #head {

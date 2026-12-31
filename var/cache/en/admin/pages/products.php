@@ -201,13 +201,8 @@ No products found
         '</td>
  <td><label>Product name</label><a href="/admin/products/' .
         $v["productid"] .
-        '">';
-?>
-<?php if ($v['photo']) {?>
-<?php $image = $v['photo']; $image['new_width'] = 65; $image['new_height'] = 65; $image['center'] = 1; include SITE_ROOT . "/includes/image.php"; ?> &nbsp;
-<?php } ?>
-<?php 
-        echo $v["name"] .
+        '">' .
+        $v["name"] .
         '</a></td>
  <td class="no-word-break"><label>Price</label><input type="text" size="10" name="posted_data[' .
         $v["productid"] .

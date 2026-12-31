@@ -26,9 +26,6 @@ body #foot {
     padding: 0 20px;
     box-sizing: border-box;
 }
-.theme_color {
-    display: none !important;
-}
 td.more-details {
     display: none !important;
 }

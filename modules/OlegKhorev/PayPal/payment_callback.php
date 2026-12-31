@@ -45,8 +45,6 @@ foreach ($myPost as $key => $value) {
 
 
 // Step 2: POST IPN data back to PayPal to validate
-
-$payment_method = $db->row("SELECT * FROM payment_methods WHERE paymentid=8");
 if ($payment_method['live']) {
     $url = 'https://www.paypal.com/cgi-bin/webscr';
 } else {

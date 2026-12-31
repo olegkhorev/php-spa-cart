@@ -30,7 +30,7 @@
 <?php $url = $current_location.'/news/'.($b['cleanurl'] ? $b['cleanurl'].'.html' : $b['newsid']);; ?>
 <div class="news-item">
 <?php if ($b['imageid']) {?>
-<a class="ajax_link news_image" href="<?php echo $url;?>">
+<a class="ajax_link news_image" href="<?php echo $url;?>" aria-label="View news">
 <?php $image = $b; $image['new_width'] = 250; $image['new_height'] = 200; include SITE_ROOT . "/includes/news_image.php"; ?>
 </a>
 <?php } ?>

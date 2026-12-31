@@ -58,6 +58,7 @@ function checkout_actions() {
   $("#paymentid").unbind('change').change(function () {
     $('.payment-method-template').addClass('hidden');
     $('.payment-method-' + $(this).val()).removeClass('hidden');
+    payment_module = [];
       for (x in payment_modules) {
         if (payment_modules[x].paymentid == $(this).val()) {
           payment_module = payment_modules[x];
@@ -143,7 +144,7 @@ function checkout_actions() {
             return false;
           }
 
-          if (payment_module) {
+          if (payment_module && typeof payment_module.exec_func === 'function') {
             $(".checkout_popup").css("pointer-events", "auto");
             payment_module.exec_func(data);
             return false;
