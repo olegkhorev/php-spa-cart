@@ -1,6 +1,4 @@
-Hello,
-
-I’m Oleg.
+Pure PHP 8 SPA E-Commerce CMS — No heavy frameworks, single-developer friendly.
 
 I developed the first SPA-Cart core version in 2005. In 2012 it became as a enough big system with many options. Next in 2014 it was a basic e-commerce CMS. In 2016 it became as Single Page Application e-commerce CMS. In 2018 it became named as SPA-Cart.
 
@@ -202,11 +200,21 @@ https://llmstxtgenerate.com/
 **Please, review demo pages here:**
 
 ### Customer area
-[![SPA-Cart customer area](https://spa-cart.com/images/codecanyon/customer_area.jpg)](http://demo.spa-cart.com/)
+[![SPA-Cart customer area](https://spa-cart.com/images/codecanyon/customer_area_smaller.jpg)](http://demo.spa-cart.com/)
 
 -----
 
-### Custom theme
+### Admin area
+[![SPA-Cart admin area](https://spa-cart.com/images/codecanyon/admin_area.jpg)](https://demoadmin.spa-cart.com/admin/login)
+
+-----
+
+### Simple design theme
+[![SPA-Cart simple design theme](https://spa-cart.com/assets/images/simple_cart_theme.jpg)](https://demo.spa-cart.com/module/force_theme/simple_cart_theme)
+
+-----
+
+### Dark theme
 [![SPA-Cart dark theme](https://spa-cart.com/images/codecanyon/dark_theme.jpg)](https://demo.spa-cart.com/module/force_theme/sample_theme)
 
 -----
@@ -215,11 +223,6 @@ https://llmstxtgenerate.com/
 *AI generated HTML*
 
 [![SPA-Cart Christmas theme](https://spa-cart.com/images/codecanyon/christmas_theme_new2.jpg)](https://demo.spa-cart.com/module/force_theme/christmas_theme)
-
------
-
-### Admin area
-[![SPA-Cart admin area](https://spa-cart.com/images/codecanyon/admin_area.jpg)](https://demoadmin.spa-cart.com/admin/login)
 
 -----------
 
