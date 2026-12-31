@@ -228,15 +228,15 @@ https://llmstxtgenerate.com/
 
 -----
 
+### Night theme
+[![SPA-Cart night theme](https://spa-cart.com/assets/showcase/night_theme.jpg)](https://demo.spa-cart.com/module/force_theme/sample_theme)
+
+-----
+
 ### Christmas theme
 *AI generated HTML*
 
 [![SPA-Cart Christmas theme](https://spa-cart.com/images/codecanyon/christmas_theme_new2.jpg)](https://demo.spa-cart.com/module/force_theme/christmas_theme)
-
------
-
-### Night theme
-[![SPA-Cart night theme](https://spa-cart.com/assets/showcase/custom_theme.jpg)](https://demo.spa-cart.com/module/force_theme/sample_theme)
 
 -----------
 
