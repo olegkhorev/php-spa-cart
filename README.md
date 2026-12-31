@@ -185,9 +185,9 @@ https://github.com/olegkhorev/php-spa-cart/blob/main/templates/modules/OlegKhore
 
 The logic is:
 - Payment module adds the Payment method into admin area with own settings.
-- I execute the payment's script on the "body.php". Next I include the payment's form on the checkout tempate.
-- On checkout.js I validate if the selected payment method has the "before place order" function or the "after place order" function. And by that proceed that function.
-- On checkout.php I do the same - check if it has the "before place order" script or the "after place order" script and execute it.
+- Next it executes the payment's script on the "body.php". Next we include the payment's form on the checkout tempate.
+- On checkout.js it validates if the selected payment method has the "before place order" function or the "after place order" function. And by that proceed that function.
+- On checkout.php it does the same - check if it has the "before place order" script or the "after place order" script and execute it.
 - Added the "pages/payment_callback.php" script - it proceed such callbacks as Stripe Checkout or PayPal.
 
 Payment methods are already installed and added to the "files" directory as separate installation packages, for easier learning.
